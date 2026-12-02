@@ -163,6 +163,17 @@ export default function PrivacyPolicy() {
                   Privacy policy, speech recognition and analytics data, Pass Pack purchase, and terms for US Citizenship Test 2026.
                 </p>
               </Link>
+              <Link
+                href="/tea254/privacy"
+                className="block p-4 border border-snl-border rounded-lg bg-snl-bg hover:border-snl-violet transition-colors group"
+              >
+                <p className="text-snl-text font-bold group-hover:text-snl-violet transition-colors">
+                  Tea254: Kenya Campus Chat →
+                </p>
+                <p className="text-xs text-snl-muted mt-1">
+                  Privacy policy, anonymous accounts, confessions, Anonymous Match safety, terms, and account deletion for Tea254.
+                </p>
+              </Link>
             </div>
           </section>
 

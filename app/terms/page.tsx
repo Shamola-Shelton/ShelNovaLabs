@@ -19,6 +19,7 @@ const appTerms = [
   { name: "AI Interview", href: "/ai-interview/terms" },
   { name: "Jobfind", href: "/jobfind/terms" },
   { name: "US Citizenship Test 2026", href: "/us-citizenship-test/terms" },
+  { name: "Tea254: Kenya Campus Chat", href: "/tea254/terms" },
 ];
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {

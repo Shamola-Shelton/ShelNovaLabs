@@ -45,6 +45,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/pupgrid/terms",
     "/us-citizenship-test/privacy",
     "/us-citizenship-test/terms",
+    "/tea254/privacy",
+    "/tea254/terms",
+    "/tea254/delete-account",
   ].map((path) => ({ url: `${baseUrl}${path}`, lastModified: siteUpdated, changeFrequency: "yearly" as const, priority: 0.4 }));
 
   const servicePages: MetadataRoute.Sitemap = servicesData.map((service) => ({
