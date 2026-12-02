@@ -125,12 +125,17 @@ export default function Tea254PrivacyPolicy() {
               </li>
             </ul>
 
-            <h3 className="text-snl-text font-semibold mb-2 mt-4">2.6 Push Notifications &amp; Abuse-Prevention Telemetry</h3>
+            <h3 className="text-snl-text font-semibold mb-2 mt-4">2.6 Push Notifications, Analytics, Crash Reports &amp; Abuse-Prevention</h3>
             <p>
               If you opt in to notifications (such as 5-minute reminders for live Trivia Clash or The Bluff contests), we store
-              your Firebase Cloud Messaging (FCM) device token and notification preferences. To stop bots and spam, our
-              Cloudflare Workers API also processes standard network signals (such as IP address for edge rate limiting and
-              Firebase App Check / Turnstile attestation tokens where enabled).
+              your Firebase Cloud Messaging (FCM) device token and notification preferences. We use{" "}
+              <span className="text-snl-text font-medium">Google Firebase Analytics</span> and{" "}
+              <span className="text-snl-text font-medium">Firebase Crashlytics</span> to measure aggregate feature usage (such
+              as screen names, campus cohort, or game type) and diagnose app crashes. Private DM bodies, confession text,
+              comment text, usernames, and recovery phrases are <span className="text-snl-text font-medium">never</span> sent
+              to Analytics or Crashlytics. To stop bots and spam, our Cloudflare Workers API also processes standard network
+              signals (such as IP address for edge rate limiting and Firebase App Check / Turnstile attestation tokens where
+              enabled).
             </p>
 
             <h3 className="text-snl-text font-semibold mb-2 mt-4">2.7 What We Do Not Collect</h3>
@@ -162,7 +167,8 @@ export default function Tea254PrivacyPolicy() {
             <ul className="list-disc list-inside space-y-2 ml-2">
               <li>
                 <span className="text-snl-text font-medium">Google Firebase</span> (Firebase Authentication, Cloud Firestore,
-                Firebase Cloud Messaging, Firebase App Check) for anonymous sign-in, real-time data storage, and push delivery.
+                Firebase Cloud Messaging, Firebase Analytics, Firebase Crashlytics, Firebase App Check) for anonymous sign-in,
+                real-time data storage, push delivery, aggregate analytics, and crash diagnostics.
               </li>
               <li>
                 <span className="text-snl-text font-medium">Cloudflare</span> (Cloudflare Workers, R2 Object Storage, Edge Rate
