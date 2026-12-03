@@ -48,6 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tea254/privacy",
     "/tea254/terms",
     "/tea254/delete-account",
+    "/tea254/child-safety",
   ].map((path) => ({ url: `${baseUrl}${path}`, lastModified: siteUpdated, changeFrequency: "yearly" as const, priority: 0.4 }));
 
   const servicePages: MetadataRoute.Sitemap = servicesData.map((service) => ({
