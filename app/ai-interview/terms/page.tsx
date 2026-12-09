@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default function AiInterviewTerms() {
-  const updated = "16 November 2026";
+  const updated = "9 December 2026";
 
   return (
     <div data-snl-legal className="min-h-screen bg-snl-bg text-snl-text">
@@ -71,12 +71,13 @@ export default function AiInterviewTerms() {
           </section>
 
           <section>
-            <h2 className="font-heading text-2xl font-bold text-snl-text mb-3">4. Premium subscription</h2>
+            <h2 className="font-heading text-2xl font-bold text-snl-text mb-3">4. Premium subscription &amp; access codes</h2>
             <ul className="list-disc list-inside space-y-2 ml-2">
-              <li>Premium removes the daily limit. It is sold monthly or yearly through Google Play (Android) or the App Store (iPhone), at the price shown in the App before you buy.</li>
-              <li>Payment is charged to your Google Play or Apple ID account. The subscription renews automatically until you cancel it at least 24 hours before the end of the current period.</li>
+              <li>Premium removes the daily limit. It is sold monthly or yearly (and, on Android, as a 30-day pass that does not renew) through Google Play (Android) or the App Store (iPhone), at the price shown in the App before you buy.</li>
+              <li>Payment is charged to your Google Play or Apple ID account at confirmation of purchase. Monthly and yearly subscriptions renew automatically unless you cancel at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the end of the current period at the price shown when you subscribed.</li>
+              <li>A free trial, where offered, converts to a paid subscription at the end of the trial unless you cancel before it ends.</li>
               <li>One subscription is used on one device at a time. Using it on a new device moves it there.</li>
-              <li>There is no free trial.</li>
+              <li><strong className="text-snl-text">Access codes</strong>: some coaches and schools give their students an access code that unlocks Premium for a set time. A code has a limited number of uses and an end date, and is not refundable or transferable.</li>
             </ul>
           </section>
 

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default function AiInterviewPrivacy() {
-  const updated = "16 November 2026";
+  const updated = "9 December 2026";
 
   return (
     <div data-snl-legal className="min-h-screen bg-snl-bg text-snl-text">
@@ -59,70 +59,76 @@ export default function AiInterviewPrivacy() {
           <section>
             <h2 className="font-heading text-2xl font-bold text-snl-text mb-3">2. What stays on your phone</h2>
             <ul className="list-disc list-inside space-y-2 ml-2">
-              <li>Your documents (CV and notes), job descriptions, practice history, transcripts and settings are stored in a database on your phone only.</li>
+              <li>Your profiles, CV and other documents, job descriptions, transcripts, answers, feedback, practice history and settings are stored in a database on your phone only.</li>
               <li><strong className="text-snl-text">Your voice</strong>: microphone audio is turned into text on your phone and is never uploaded or saved.</li>
-              <li>Uninstalling the App, or deleting your data in Settings, removes all of this.</li>
+              <li>Uninstalling the App, or choosing <strong className="text-snl-text">Delete all data</strong> in Settings, removes all of this.</li>
             </ul>
           </section>
 
           <section>
-            <h2 className="font-heading text-2xl font-bold text-snl-text mb-3">3. What is sent to our service</h2>
+            <h2 className="font-heading text-2xl font-bold text-snl-text mb-3">3. What is sent to the AI, and only with your agreement</h2>
             <ul className="list-disc list-inside space-y-2 ml-2">
-              <li>To write an answer, the App sends text to our service: your name, target role, CV and notes, the job description, each question, and your transcribed answer when you ask for feedback.</li>
-              <li>Our service forwards that text to a hosted AI model provider (currently Groq) to produce the reply. We do not store or log the text, and we do not use it to train models.</li>
-              <li>Our service is hosted on Cloudflare, which handles the connection and may process technical data such as your IP address to deliver it and prevent abuse.</li>
+              <li>When you practise, the App sends text to our service so it can write answers and feedback: your name and target role, your CV and notes (or the excerpts most relevant to the job), the job description, each question, and your transcribed answer when you ask for feedback.</li>
+              <li><strong className="text-snl-text">Your explicit agreement</strong>: the App asks for your explicit agreement before sending anything, and sends nothing until you agree. You can withdraw it at any time in <strong className="text-snl-text">Settings → Send my text to the AI</strong> (practice then stops working).</li>
+              <li>Our service forwards that text to hosted AI model providers: <strong className="text-snl-text">Google (Gemini)</strong>, and <strong className="text-snl-text">Groq</strong> as a backup. Our service does not store or log your text. The providers process it to produce the reply, may keep it for a limited time to detect abuse, and, under the paid terms we use, do not use it to train their models. Your text is sent over an encrypted (HTTPS) connection.</li>
             </ul>
           </section>
 
           <section>
-            <h2 className="font-heading text-2xl font-bold text-snl-text mb-3">4. What we keep</h2>
-            <p>
-              A random <strong className="text-snl-text">install ID</strong> (it is not linked to your name, email or phone number), how many seconds of free practice you used today so the daily limit can work, a count of requests used to prevent abuse, and, if you subscribe, your Google Play purchase token or App Store transaction ID together with the plan and when it ends. We do not collect your name, email address, contacts or location.
+            <h2 className="font-heading text-2xl font-bold text-snl-text mb-3">4. What our service keeps</h2>
+            <ul className="list-disc list-inside space-y-2 ml-2">
+              <li>A random <strong className="text-snl-text">install ID</strong> the App creates (no name, email or account), used to apply the free daily allowance and to tell one install from another.</li>
+              <li>How many seconds of free practice that install used today, and request counts and timings (no text).</li>
+              <li>Your IP address, used briefly to limit how many installs can be created from one address to stop abuse. We do not link it to your content.</li>
+              <li>If you subscribe or use an access code: your Google Play purchase token or App Store transaction ID, the product, and when access ends. We never see your card details.</li>
+            </ul>
+            <p className="mt-3">
+              Our service runs on <strong className="text-snl-text">Cloudflare</strong>, which processes requests on our behalf. We do not collect your name, email address, contacts or location.
             </p>
           </section>
 
           <section>
             <h2 className="font-heading text-2xl font-bold text-snl-text mb-3">5. Crash reports and statistics</h2>
             <p>
-              Release builds send anonymous crash reports and a few usage counts (for example which practice mode was started) to Google Firebase (Crashlytics and Analytics). They contain technical details such as device model, operating system and app version, and a Firebase installation ID. They never contain your CV, questions, answers or voice. The advertising ID is not collected. You can turn this off in <strong className="text-snl-text">Settings</strong> at any time.
+              Release builds send anonymous crash reports and a few usage counts (for example which practice mode was started) to Google Firebase (Crashlytics and Analytics). They contain technical details such as device model, operating system and app version, and a Firebase installation ID. They never contain your CV, questions, answers or voice. The advertising ID is not collected, and we do not track you across other companies&apos; apps or websites. You can turn these off in <strong className="text-snl-text">Settings</strong> at any time.
             </p>
           </section>
 
           <section>
             <h2 className="font-heading text-2xl font-bold text-snl-text mb-3">6. Payments</h2>
             <p>
-              Subscriptions are sold and processed by Google Play (Android) or the App Store (iPhone). We never see your card details. We receive only the purchase confirmation needed to unlock Premium.
+              Payments are processed by Google Play (Android) or the App Store (iPhone) under their terms. We never see your card details. We receive only the purchase confirmation needed to unlock Premium.
             </p>
           </section>
 
           <section>
             <h2 className="font-heading text-2xl font-bold text-snl-text mb-3">7. Who else handles data</h2>
             <ul className="list-disc list-inside space-y-2 ml-2">
-              <li>Groq (AI model provider): receives the text described in section 3 to generate replies.</li>
-              <li>Cloudflare (hosting of our service).</li>
-              <li>Google Firebase (crash reports and statistics).</li>
-              <li>Google Play or Apple (purchases).</li>
+              <li><strong className="text-snl-text">Google (Gemini)</strong> and <strong className="text-snl-text">Groq</strong> (backup): hosted AI model providers that receive the text described in section 3 to generate replies.</li>
+              <li><strong className="text-snl-text">Cloudflare</strong>: hosting of our service.</li>
+              <li><strong className="text-snl-text">Google Firebase</strong>: anonymous crash reports and usage statistics.</li>
+              <li><strong className="text-snl-text">Google Play</strong> or <strong className="text-snl-text">Apple</strong>: purchases and subscriptions.</li>
             </ul>
           </section>
 
           <section>
             <h2 className="font-heading text-2xl font-bold text-snl-text mb-3">8. Your choices and rights</h2>
             <p>
-              You can delete everything on your phone from Settings, turn off crash reports and statistics, or cancel a subscription in Google Play or the App Store. To ask about, or request deletion of, anything we hold on our side, see <Link href="/ai-interview/delete-account" className="text-snl-accent hover:underline">Delete your data</Link>. Depending on where you live you may have further rights, such as access and correction; contact us and we will respond within 30 days.
+              You can withdraw AI consent in Settings (<strong className="text-snl-text">Send my text to the AI</strong>), delete everything on your phone (<strong className="text-snl-text">Settings → Delete all data</strong>) or uninstall the App, turn off crash reports and statistics, or cancel a subscription in Google Play or the App Store. Because our service knows an install only by a random ID, to have the small server-side records for your install removed, copy your install ID from <strong className="text-snl-text">Settings → Privacy</strong> and follow <Link href="/ai-interview/delete-account" className="text-snl-accent hover:underline">Delete your data</Link>. Depending on where you live you may have further rights, such as access and correction; contact us and we will respond within 30 days.
             </p>
           </section>
 
           <section>
             <h2 className="font-heading text-2xl font-bold text-snl-text mb-3">9. Children</h2>
             <p>
-              AI Interview is not directed at children under 16, and we do not knowingly collect their data.
+              AI Interview is not directed to children under 13 (or under 16 where required by local law), and we do not knowingly collect their data.
             </p>
           </section>
 
           <section>
             <h2 className="font-heading text-2xl font-bold text-snl-text mb-3">10. Changes</h2>
             <p>
-              If this policy changes we will update the date above, and the App may show a notice for significant changes.
+              If we change this policy we will update the date above and, for changes that affect what is sent or how it is used, ask again in the App.
             </p>
           </section>
 
