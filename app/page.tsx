@@ -12,6 +12,7 @@ import Catalog from "@/components/home/Catalog";
 import { projectsData, servicesData } from "@/data/projectsData";
 import { insightsArticles } from "@/data/insightsData";
 import { currentFocus } from "@/data/homeContent";
+import { studioStats } from "@/data/stats";
 import s from "./studio.module.css";
 
 const title = "ShelNova Labs | Apps, Games & Web Products from Nairobi, Kenya";
@@ -25,14 +26,12 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-/* Every number on this page is counted from data/projectsData.ts, so it stays true. */
-const live = projectsData.filter((p) => p.status === "live");
-const onPlay = live.filter((p) => p.storeLinks?.playStore);
-const inProgress = projectsData.filter((p) => p.status !== "live");
+/* Every number on this page is counted from data/projectsData.ts (real Google Play figures). */
+const { live, onPlay, inProgress, totalDownloadsLabel, mostDownloaded, checked } = studioStats;
 const byId = (id: string) => projectsData.find((p) => p.id === id)!;
 const heroPhones = [byId("pupgrid"), byId("kadi-party"), byId("wordnova")];
 const featured = ["kadi-party", "pupgrid", "biblewise", "wordnova"].map(byId);
-const proofThumbs = projectsData.filter((p) => p.imageSrc && p.status === "live").slice(0, 5);
+const proofThumbs = onPlay.filter((p) => p.iconSrc).slice(0, 6);
 const latestWriting = [...insightsArticles].sort((a, b) => b.publishedDate.localeCompare(a.publishedDate)).slice(0, 3);
 
 const serviceIcons: Record<string, typeof Layers> = { Layers, Globe, Smartphone, Cpu, Layout, ShieldCheck };
@@ -135,12 +134,12 @@ export default function Home() {
             <div className={s.proof}>
               <div className={s.stackThumbs} aria-hidden="true">
                 {proofThumbs.map((p) => (
-                  <span key={p.id}><Image src={p.imageSrc!} alt="" width={36} height={36} /></span>
+                  <span key={p.id}><Image src={p.iconSrc!} alt="" width={38} height={38} /></span>
                 ))}
               </div>
               <p>
-                <strong>{live.length} products shipped</strong>, {onPlay.length} live on Google Play
-                <br /><span>Designed, built and run by us · since 2023</span>
+                <strong>{onPlay.length} apps on Google Play</strong> · {totalDownloadsLabel} downloads
+                <br /><span>Designed, built and run by us · Play figures as of {checked}</span>
               </p>
             </div>
           </div>
@@ -158,8 +157,8 @@ export default function Home() {
               <div><strong>Live on Google Play</strong><small>{onPlay.length} apps &amp; games</small></div>
             </div>
             <div className={`${s.float} ${s.floatB}`}>
-              <span className={s.floatStar}>✦</span>
-              <div><strong>Kadi Classic</strong><small>Kenya&apos;s card game, online</small></div>
+              <Image className={s.floatApp} src={mostDownloaded.iconSrc!} alt="" width={34} height={34} />
+              <div><strong>{mostDownloaded.downloads} downloads</strong><small>{mostDownloaded.storeName ?? mostDownloaded.name}</small></div>
             </div>
           </div>
         </section>

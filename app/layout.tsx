@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import ClickTracker from "@/components/ClickTracker";
 
 const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
@@ -106,7 +107,11 @@ export default function RootLayout({
       addressLocality: "Nairobi",
       addressCountry: "KE",
     },
-    sameAs: ["https://github.com/shelnovalabs"],
+    sameAs: [
+      "https://play.google.com/store/apps/developer?id=ShelNova+Labs",
+      "https://github.com/Shamola-Shelton",
+      "https://x.com/_shamolah_",
+    ],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
@@ -151,6 +156,7 @@ export default function RootLayout({
             />
           </>
         )}
+        <ClickTracker />
         {children}
       </body>
     </html>

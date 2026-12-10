@@ -12,8 +12,15 @@ export interface CaseStudy {
   challenge: string;
   approach: string;
   result: string;
-  // Keep in sync with Play Console / store data.
+  // Facts only. Download brackets are copied from the public Google Play listing
+  // (see PLAY_DATA_CHECKED); never add usage numbers that cannot be verified.
   metrics?: { label: string; value: string }[];
+  /** Public Google Play install bracket, e.g. "100+". */
+  downloads?: string;
+  /** Title of the listing on Google Play, when it differs from `name`. */
+  storeName?: string;
+  /** App icon as published on the store. */
+  iconSrc?: string;
   storeLinks?: {
     playStore?: string;
     appStore?: string;
@@ -28,6 +35,9 @@ export interface CaseStudy {
   imageSrc?: string;
   galleryImages?: string[];
 }
+
+/** When the Google Play figures below were last copied from the public listings. */
+export const PLAY_DATA_CHECKED = "December 2026";
 
 export const projectsData: CaseStudy[] = [
   {
@@ -48,12 +58,14 @@ export const projectsData: CaseStudy[] = [
       "Engineered an offline-first Flutter application with a curated General Roman Calendar story engine, audio Rosary decade player, offline Bible reader, and serverless Firebase synchronization for bookmarks and prayer progress.",
     result:
       "Published on Google Play as a daily Catholic prayer companion with a complete liturgical calendar, offline Bible and audio Rosary.",
-    // PLACEHOLDER numbers — replace with real Play Console figures.
     metrics: [
-      { label: "Downloads", value: "1K+" },
-      { label: "Liturgical Celebrations", value: "218+" },
-      { label: "App Rating", value: "5.0 ★" },
+      { label: "Google Play downloads", value: "100+" },
+      { label: "Works offline", value: "Bible & audio Rosary" },
+      { label: "Platform", value: "Android" },
     ],
+    downloads: "100+",
+    storeName: "Catholic Hymns, Rosary, novena",
+    iconSrc: "/images/icons/sancta.webp",
     storeLinks: {
       playStore: "https://play.google.com/store/apps/details?id=com.sancta.sancta",
     },
@@ -84,14 +96,16 @@ export const projectsData: CaseStudy[] = [
       "Engineered a mobile-first app combining an AI Coach with RAG context routing, structured Chapter Insights (Summary, Key Takeaway, Life Application, Reflection Questions), reading streaks, and serverless Firestore sync.",
     result:
       "Live on Google Play, giving readers instant guidance from an AI Bible Coach alongside chapter insights and interactive verse reflections.",
-    // PLACEHOLDER numbers — replace with real Play Console figures.
     metrics: [
-      { label: "AI Conversations", value: "150K+" },
-      { label: "Chapter Insights", value: "1,189 chapters" },
-      { label: "App Rating", value: "4.9 ★" },
+      { label: "Google Play downloads", value: "50+" },
+      { label: "Study tools", value: "AI Coach · Chapter Insights" },
+      { label: "Platform", value: "Android" },
     ],
+    downloads: "50+",
+    storeName: "BibleWise: Learn the Bible",
+    iconSrc: "/images/icons/biblewise.webp",
     storeLinks: {
-      playStore: "https://play.google.com/store/apps/details?id=com.shelnovalabs.biblewise",
+      playStore: "https://play.google.com/store/apps/details?id=com.biblewise.biblewise",
     },
     legalLinks: [{ label: "Privacy Policy", href: "/privacy/biblewise" }],
     platforms: "Android",
@@ -122,12 +136,14 @@ export const projectsData: CaseStudy[] = [
       "Designed a real-time WebSocket state engine with local prediction and authoritative server validation. Implemented stateful bot fallbacks when players drop out, and crafted smooth card movement animations at 60 FPS.",
     result:
       "Launched on Google Play with online matchmaking, AI opponents and private rooms, bringing a game Kenyans grew up playing to their phones.",
-    // PLACEHOLDER numbers — replace with real Play Console figures.
     metrics: [
-      { label: "Total Matches", value: "500K+" },
-      { label: "Active Players", value: "25K+" },
-      { label: "Game Modes", value: "Online · AI · Rooms" },
+      { label: "Google Play downloads", value: "100+" },
+      { label: "Game modes", value: "Online · AI · Rooms" },
+      { label: "Platform", value: "Android" },
     ],
+    downloads: "100+",
+    storeName: "Kadi Classic: Cards & Dice",
+    iconSrc: "/images/icons/kadi-classic.webp",
     storeLinks: {
       playStore: "https://play.google.com/store/apps/details?id=com.kadiclassic.game",
     },
@@ -154,12 +170,14 @@ export const projectsData: CaseStudy[] = [
       "Built a campaign of hand-tuned levels plus a daily puzzle, a three-tier hint system (Think, Sniff and Fetch) that teaches the deduction instead of just giving the answer, and optional rewarded videos so the game stays free.",
     result:
       "A free, all-ages puzzle game with a campaign, daily puzzle and leaderboards, supported by optional rewarded ads.",
-    // PLACEHOLDER numbers — replace with real Play Console figures.
     metrics: [
-      { label: "Downloads", value: "1K+" },
+      { label: "Google Play downloads", value: "10+" },
       { label: "Modes", value: "Campaign · Daily" },
-      { label: "App Rating", value: "4.8 ★" },
+      { label: "Hints", value: "Think · Sniff · Fetch" },
     ],
+    downloads: "10+",
+    storeName: "Puppy Sudoku: Brain Games",
+    iconSrc: "/images/icons/pupgrid.webp",
     storeLinks: {
       playStore: "https://play.google.com/store/apps/details?id=com.pupgrid.pupgrid",
     },
@@ -195,12 +213,14 @@ export const projectsData: CaseStudy[] = [
       "Wrapped word-association puzzles in a space-exploration progression, with regions that unlock as you play, constellation collection, and an in-game economy (Stardust, time freezes, mistake shields) earned through play or optional rewarded ads.",
     result:
       "A family-friendly word puzzle game with a 600-level campaign that saves progress locally on the device.",
-    // PLACEHOLDER numbers — replace with real Play Console figures.
     metrics: [
-      { label: "Downloads", value: "1K+" },
-      { label: "Campaign Levels", value: "600" },
-      { label: "App Rating", value: "4.7 ★" },
+      { label: "Google Play downloads", value: "10+" },
+      { label: "Genre", value: "Word association" },
+      { label: "Platform", value: "Android" },
     ],
+    downloads: "10+",
+    storeName: "Four of a Kind: Word Links",
+    iconSrc: "/images/icons/wordnova.webp",
     storeLinks: {
       playStore: "https://play.google.com/store/apps/details?id=com.wordnova.wordnova",
     },
@@ -231,12 +251,14 @@ export const projectsData: CaseStudy[] = [
       "Built in the Godot engine with custom cleanable-surface shaders, Firebase Remote Config for tuning difficulty without app updates, and anonymous analytics to find levels where players get stuck.",
     result:
       "A lightweight 3D game tuned for mid-range Android devices, with progress saved on the device and difficulty adjustable remotely.",
-    // PLACEHOLDER numbers — replace with real Play Console figures.
     metrics: [
-      { label: "Downloads", value: "500+" },
+      { label: "Google Play downloads", value: "100+" },
       { label: "Engine", value: "Godot" },
-      { label: "App Rating", value: "4.6 ★" },
+      { label: "Platform", value: "Android" },
     ],
+    downloads: "100+",
+    storeName: "Wash Rush: Car Wash Tycoon",
+    iconSrc: "/images/icons/wash-rush.webp",
     storeLinks: {
       playStore: "https://play.google.com/store/apps/details?id=com.washrush.washrush",
     },
@@ -266,10 +288,9 @@ export const projectsData: CaseStudy[] = [
       "Engineered geo-verified resident feeds, estate marketplace listings, local shouts, events, polls, gigs, and dual light/dark mode with global admin moderation consoles.",
     result:
       "Live at jiranify.com — giving residents a verified feed for security alerts, local buy/sell listings and community events.",
-    // PLACEHOLDER numbers — replace with real Play Console figures.
     metrics: [
-      { label: "Verified Residents", value: "5K+" },
-      { label: "Active Estates", value: "20+" },
+      { label: "Status", value: "Live at jiranify.com" },
+      { label: "Platform", value: "Web" },
     ],
     storeLinks: {
       webDemo: "https://jiranify.com",
@@ -302,12 +323,14 @@ export const projectsData: CaseStudy[] = [
       "Engineered an offline-first Flutter application with instant full-text search indexing across hundreds of Swahili hymns, numerical lookup, favorites bookmarking, and low-memory footprint.",
     result:
       "Live on Google Play, giving worshippers and choir leaders across East Africa a searchable hymnal that works without internet.",
-    // PLACEHOLDER numbers — replace with real Play Console figures.
     metrics: [
-      { label: "Active Hymn Readers", value: "15K+" },
+      { label: "Google Play downloads", value: "5K+" },
       { label: "Language", value: "Swahili" },
-      { label: "Play Store Rating", value: "4.8 ★" },
+      { label: "Works offline", value: "Yes" },
     ],
+    downloads: "5K+",
+    storeName: "Salvation Army Songs & Worship",
+    iconSrc: "/images/icons/nyimbo-za-jeshi.webp",
     storeLinks: {
       playStore: "https://play.google.com/store/apps/details?id=com.jeshiwawokovu.salvation_army_songbook",
     },
@@ -316,8 +339,196 @@ export const projectsData: CaseStudy[] = [
     primaryBadge: "Faith & Localization",
   },
   {
-    id: "career-ops",
+    id: "sda-worship",
     index: "09",
+    name: "SDA Worship & Hymnal",
+    tagline: "Your church's hymnal and Bible in one app, in English and Kiswahili.",
+    category: "mobile",
+    tags: ["Mobile App", "Faith & Culture", "Bilingual", "Worship Tools"],
+    status: "live",
+    statusLabel: "Live on Google Play",
+    accentColor: "#1d4ed8",
+    summary:
+      "A hymnal and Bible app for Seventh-day Adventist congregations with 698 English and 222 Kiswahili hymns, the full Bible in both languages, and tools for building and projecting worship services.",
+    challenge:
+      "Worship leaders switch between printed hymnals, a Bible and a projector, often in two languages. They needed one place to find a hymn fast, build a service and put the words on screen.",
+    approach:
+      "Designed around the service itself: search hymns by number, title or theme, switch language with one tap, assemble a service from hymns and readings, then open it in a large-text sing mode or a projector mode built for church screens.",
+    result:
+      "Live on Google Play as a free bilingual hymnal and Bible, with favourites, sharing, light and dark themes and optional reminders.",
+    metrics: [
+      { label: "Google Play downloads", value: "50+" },
+      { label: "Hymns", value: "698 English · 222 Kiswahili" },
+      { label: "Modes", value: "Sing · Projector" },
+    ],
+    downloads: "50+",
+    storeName: "SDA Hymnal, Bible & Worship",
+    iconSrc: "/images/icons/sda-worship.webp",
+    storeLinks: {
+      playStore: "https://play.google.com/store/apps/details?id=com.sdaworship.sda_worship_hymnal",
+    },
+    legalLinks: [
+      { label: "Privacy Policy", href: "/sda/privacy" },
+      { label: "Terms of Service", href: "/sda/terms" },
+      { label: "Delete Data", href: "/sda/delete-data" },
+    ],
+    platforms: "Android",
+    mockupType: "mobile",
+    primaryBadge: "Faith & Worship",
+  },
+  {
+    id: "ai-interview",
+    index: "10",
+    name: "AI Interview Coach",
+    tagline: "Practise interviews out loud with model answers built from your own CV.",
+    category: "ai",
+    tags: ["Mobile App", "AI Coach", "Careers", "Speech"],
+    status: "live",
+    statusLabel: "Live on Google Play",
+    accentColor: "#0d9488",
+    summary:
+      "An interview practice app: upload your CV, paste the job description you are targeting, then rehearse technical and behavioural questions out loud with role-specific model answers and scored feedback.",
+    challenge:
+      "Generic interview advice does not reflect a candidate's own projects, and practising silently in your head is nothing like answering out loud under pressure.",
+    approach:
+      "Questions are transcribed in real time as you speak or play them, and model answers are grounded in your CV and the target job description. Answers can be switched between styles, such as brief or detailed, to match how you speak.",
+    result:
+      "Live on Google Play, helping candidates rehearse with answers that reference their real experience before the interview.",
+    metrics: [
+      { label: "Google Play downloads", value: "50+" },
+      { label: "Answers grounded in", value: "Your CV + job description" },
+      { label: "Platform", value: "Android" },
+    ],
+    downloads: "50+",
+    storeName: "AI Interview Coach & Practice",
+    iconSrc: "/images/icons/ai-interview.webp",
+    storeLinks: {
+      playStore: "https://play.google.com/store/apps/details?id=com.shelnova.aiinterview",
+    },
+    legalLinks: [
+      { label: "Privacy Policy", href: "/ai-interview/privacy" },
+      { label: "Terms of Service", href: "/ai-interview/terms" },
+      { label: "Delete Account", href: "/ai-interview/delete-account" },
+    ],
+    platforms: "Android",
+    mockupType: "mobile",
+    primaryBadge: "AI & Careers",
+  },
+  {
+    id: "etymon",
+    index: "11",
+    name: "Etymon",
+    tagline: "A hex word puzzle where every word you make claims territory.",
+    category: "game",
+    tags: ["Mobile Game", "Word Puzzle", "Online Multiplayer", "Daily Challenge"],
+    status: "live",
+    statusLabel: "Live on Google Play",
+    accentColor: "#b45309",
+    summary:
+      "A word puzzle played on a hex map. Each turn you transform a word you own by adding, removing, replacing or rearranging a letter, and every valid English word expands your territory. Includes a campaign, daily puzzles and ranked online duels.",
+    challenge:
+      "Word games tend to be solitary and static. Etymon set out to make wordplay feel tactical, with a board to fight over and a reason to come back every day.",
+    approach:
+      "Word ladders and anagrams became moves on a territory map, with longer words reaching further and combo bonuses for chained transformations. Around that core sit 12 handcrafted campaign levels with boss duels, a daily Word Ladder and Territory Rush shared by every player worldwide, and ranked online duels with private room codes.",
+    result:
+      "Live on Google Play with a campaign, daily puzzles and ranked online multiplayer.",
+    metrics: [
+      { label: "Google Play downloads", value: "10+" },
+      { label: "Modes", value: "Campaign · Daily · Ranked" },
+      { label: "Campaign", value: "12 levels" },
+    ],
+    downloads: "10+",
+    storeName: "Etymon: Word Puzzle Game",
+    iconSrc: "/images/icons/etymon.webp",
+    storeLinks: {
+      playStore: "https://play.google.com/store/apps/details?id=com.shelnova.etymon",
+    },
+    legalLinks: [
+      { label: "Privacy Policy", href: "/etymon/privacy" },
+      { label: "Terms of Service", href: "/etymon/terms" },
+    ],
+    platforms: "Android",
+    mockupType: "mobile",
+    primaryBadge: "Word Strategy Game",
+  },
+  {
+    id: "us-citizenship-test",
+    index: "12",
+    name: "US Citizenship Test 2026",
+    tagline: "Practise the U.S. civics test out loud, with explanations in Spanish.",
+    category: "mobile",
+    tags: ["Mobile App", "Education", "Speech", "Bilingual"],
+    status: "live",
+    statusLabel: "Live on Google Play",
+    accentColor: "#b91c1c",
+    summary:
+      "An independent study app for the civics part of the U.S. naturalization interview. It covers the 2025 test (128 questions) and the 2008 test (100 questions), and lets you practise by answering out loud.",
+    challenge:
+      "The civics test is spoken, but most study apps are tap-to-answer quizzes. Applicants also need to know which of two test versions applies to them.",
+    approach:
+      "Answers are spoken and checked by the phone's speech recognition against every accepted answer from the official lists. You pick your test version once, based on your filing date, and the whole app follows. Explanations are available in Spanish or English.",
+    result:
+      "Live on Google Play. Not affiliated with USCIS or any government agency.",
+    metrics: [
+      { label: "Test versions", value: "2025 · 2008" },
+      { label: "Questions", value: "128 + 100" },
+      { label: "Languages", value: "English · Español" },
+    ],
+    downloads: "1+",
+    iconSrc: "/images/icons/us-citizenship-test.webp",
+    storeLinks: {
+      playStore: "https://play.google.com/store/apps/details?id=com.shelnova.ciudadano",
+      webDemo: "https://shelnovalabs.com/us-citizenship-test",
+    },
+    legalLinks: [
+      { label: "Privacy Policy", href: "/us-citizenship-test/privacy" },
+      { label: "Terms of Service", href: "/us-citizenship-test/terms" },
+    ],
+    platforms: "Android",
+    mockupType: "mobile",
+    primaryBadge: "Education",
+  },
+  {
+    id: "jobfind",
+    index: "13",
+    name: "Jobfind",
+    tagline: "AI job search and CV assistant that prepares applications for you to approve.",
+    category: "ai",
+    tags: ["Mobile App", "AI & Careers", "Flutter", "Firebase"],
+    status: "live",
+    statusLabel: "Live on Google Play",
+    accentColor: "#4263EB",
+    summary:
+      "A mobile app for finding jobs worldwide, building and tailoring a CV, practicing interviews and tracking applications, with AI that suggests and you decide.",
+    challenge:
+      "Job seekers juggle many boards, rewrite the same CV for every role, and lose track of where they applied, while generic AI tools can invent experience they do not have.",
+    approach:
+      "A Flutter app on Firebase with server-side AI. Listings are aggregated from open job feeds, CV and job text is treated as untrusted data with contact details stripped before AI calls, and AutoApply rules prepare application packages for review instead of sending anything automatically.",
+    result:
+      "Live on Google Play: one app for the whole job search, with a filtered job feed, match scores against your own CV, an AI CV builder, cover letters, ATS keyword checks, an interview coach and an application tracker.",
+    metrics: [
+      { label: "Google Play downloads", value: "100+" },
+      { label: "AI tools", value: "CV · Cover letter · Interview" },
+      { label: "Platform", value: "Android" },
+    ],
+    downloads: "100+",
+    storeName: "Jobfind: Jobs, CV & Interview",
+    iconSrc: "/images/icons/jobfind.webp",
+    storeLinks: {
+      playStore: "https://play.google.com/store/apps/details?id=com.shelnova.jobfind",
+    },
+    platforms: "Android",
+    mockupType: "mobile",
+    primaryBadge: "AI & Careers",
+    legalLinks: [
+      { label: "Privacy Policy", href: "/jobfind/privacy" },
+      { label: "Terms of Service", href: "/jobfind/terms" },
+      { label: "Delete Account", href: "/jobfind/delete-account" },
+    ],
+  },
+  {
+    id: "career-ops",
+    index: "14",
     name: "CareerOps",
     tagline: "AI-powered career operations engine & automated job search OS.",
     category: "open-source",
@@ -344,7 +555,7 @@ export const projectsData: CaseStudy[] = [
   },
   {
     id: "shelnova-os",
-    index: "10",
+    index: "15",
     name: "ShelNova OS (FlowDesk)",
     tagline: "All-in-one business operations, analytics, and revenue engine.",
     category: "saas",
@@ -367,7 +578,7 @@ export const projectsData: CaseStudy[] = [
   },
   {
     id: "gist-and-gain",
-    index: "11",
+    index: "16",
     name: "Gist & Gain",
     tagline: "Learn more in less time through AI-curated audio & micro-insights.",
     category: "ai",
@@ -391,7 +602,7 @@ export const projectsData: CaseStudy[] = [
   },
   {
     id: "greennexus",
-    index: "12",
+    index: "17",
     name: "GreenNexus",
     tagline: "AI-powered environmental data & climate intelligence platform.",
     category: "web",
@@ -410,72 +621,6 @@ export const projectsData: CaseStudy[] = [
     platforms: "Web",
     mockupType: "dashboard",
     primaryBadge: "AI & ClimateTech",
-  },
-  {
-    id: "jobfind",
-    index: "13",
-    name: "Jobfind",
-    tagline: "AI job search and CV assistant that prepares applications for you to approve.",
-    category: "ai",
-    tags: ["Mobile App", "AI & Careers", "Flutter", "Firebase"],
-    status: "dev",
-    statusLabel: "In Development",
-    accentColor: "#4263EB",
-    summary:
-      "A mobile app for finding jobs worldwide, building and tailoring a CV, practicing interviews and tracking applications, with AI that suggests and you decide.",
-    challenge:
-      "Job seekers juggle many boards, rewrite the same CV for every role, and lose track of where they applied, while generic AI tools can invent experience they do not have.",
-    approach:
-      "A Flutter app on Firebase with server-side AI. Listings are aggregated from open job feeds, CV and job text is treated as untrusted data with contact details stripped before AI calls, and AutoApply rules prepare application packages for review instead of sending anything automatically.",
-    result:
-      "In development: CV import, editing and export, job fit scoring, tailored CV versions, cover letters, an interview coach and application tracking, in five languages.",
-    platforms: "Android, iOS",
-    mockupType: "mobile",
-    primaryBadge: "AI & Careers",
-    legalLinks: [
-      { label: "Privacy Policy", href: "/jobfind/privacy" },
-      { label: "Terms of Service", href: "/jobfind/terms" },
-      { label: "Delete Account", href: "/jobfind/delete-account" },
-    ],
-  },
-];
-
-export const teamMembers = [
-  {
-    name: "Shelton Shamola Juma",
-    role: "Chief Executive Officer & Founder",
-    tag: "CEO · FOUNDER",
-    bio: "Visionary founder driving ShelNova Labs' strategic direction, product architecture, and engineering growth. Passionate about building software that creates real-world community impact.",
-    color: "#635BFF",
-    bg: "rgba(99,91,255,0.15)",
-    initials: "SSJ",
-  },
-  {
-    name: "Qabale Bonaya Roba",
-    role: "Chief Technology Officer",
-    tag: "CTO · ENGINEERING",
-    bio: "Engineering leader overseeing technical infrastructure, cloud architecture, and technical excellence across all ShelNova Labs products.",
-    color: "#06b6d4",
-    bg: "rgba(6,182,212,0.15)",
-    initials: "QBR",
-  },
-  {
-    name: "Tom Kariuki",
-    role: "Head of Design & UX",
-    tag: "HEAD OF DESIGN",
-    bio: "Crafting the visual language and user experience across ShelNova Labs' product suite — ensuring every interface is intuitive, fluid, and expensive-looking.",
-    color: "#ec4899",
-    bg: "rgba(236,72,153,0.15)",
-    initials: "TK",
-  },
-  {
-    name: "Bob Otieno",
-    role: "Head of Growth & Operations",
-    tag: "HEAD OF GROWTH",
-    bio: "Driving user acquisition, strategic partnerships, and community engagement — bringing ShelNova Labs' apps to the people who need them most.",
-    color: "#10b981",
-    bg: "rgba(16,185,129,0.15)",
-    initials: "BO",
   },
 ];
 
@@ -660,7 +805,7 @@ export const servicesData = [
     index: "05",
     title: "UI/UX & Product Design",
     description:
-      "Clean, intuitive, expensive-looking interface designs engineered around user ergonomics, speed, clarity, and conversion.",
+      "Clean, intuitive, polished interfaces designed around the people who use them, for speed, clarity and conversion.",
     icon: "Layout",
     slug: "uiux-product-design",
     seoTitle: "UI/UX Design Company Kenya | ShelNova Labs",

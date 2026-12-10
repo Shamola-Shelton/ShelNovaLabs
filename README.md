@@ -6,19 +6,9 @@ Live at [shelnovalabs.com](https://shelnovalabs.com). Founder portfolio at [shel
 
 ## Products
 
-| Product | Type | Status |
-|---|---|---|
-| Sancta | Catholic prayer & Bible app | Live on Google Play |
-| BibleWise | AI Bible coach | Live on Google Play |
-| Kadi Classic | Kenyan card game, multiplayer | Live on Google Play |
-| Nyimbo za Jeshi la Wokovu | Swahili hymnal | Live on Google Play |
-| PupGrid: Puppy Sudoku | Logic puzzle game | Live on Google Play |
-| WordNova | Word puzzle game | Live on Google Play |
-| Wash Rush: Pressure Panic | 3D casual game | Live on Google Play |
-| JiraniFy | Neighborhood platform | Live at jiranify.com |
-| CareerOps | Open-source AI job search tool | On GitHub |
+Live on Google Play (developer page "ShelNova Labs"): Sancta, BibleWise, Kadi Classic, PupGrid (Puppy Sudoku), WordNova (Four of a Kind), Wash Rush, Nyimbo za Jeshi la Wokovu (Salvation Army Songs), SDA Worship & Hymnal, AI Interview Coach, Etymon, US Citizenship Test 2026 and Jobfind. Also live: JiraniFy (jiranify.com) and CareerOps (open source on GitHub).
 
-Project content lives in `data/projectsData.ts`.
+Project content, real Google Play download brackets and icons live in `data/projectsData.ts`; site-wide totals are computed in `data/stats.ts`. Never add usage numbers that can't be verified.
 
 ## Store policy pages
 
@@ -29,6 +19,7 @@ These URLs are linked from Google Play / App Store listings. **Do not move, rena
 - `/pupgrid/privacy`, `/pupgrid/terms`
 - `/wordnova/privacy`, `/wordnova/terms`
 - `/wash-rush/privacy`, `/wash-rush/terms`
+- `/jobfind/*`, `/ai-interview/*`, `/sda/*`, `/etymon/*`, `/us-citizenship-test/*`, `/tea254/*`
 
 ## Tech stack
 
@@ -47,18 +38,21 @@ npm run build
 
 ```
 app/
-  page.tsx            # Studio homepage
+  page.tsx            # Studio homepage (styles: studio.module.css)
+  llms.txt/           # Generated summary for AI assistants
   shamolah/page.tsx   # Founder portfolio
-  projects/           # Project list and case studies
+  projects/           # Work index, case studies, per-project OG images
   services/           # Service pages
   insights/           # Articles
   contact/            # Contact form (POST /api/contact)
   <app>/privacy|terms # Store policy pages
 components/           # Navbar, Footer, ContactForm, ContactCTA, insights articles
-data/                 # projectsData.ts, insightsData.ts
+data/                 # projectsData.ts, stats.ts, insightsData.ts
+assets/               # Font + icon copies used to render OG images (not served)
+docs/website-audit.md # Benchmark, audit and what was built
 ```
 
 ## Environment variables
 
 - `RESEND_API_KEY` or `WEB3FORMS_ACCESS_KEY` — contact form email delivery
-- `NEXT_PUBLIC_GA_MEASUREMENT_ID` — Google Analytics (optional)
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID` — Google Analytics (optional). When set, CTA clicks and contact submissions are sent as events (see `components/ClickTracker.tsx`).

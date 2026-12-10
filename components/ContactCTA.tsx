@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/track";
 import { useState, useEffect, useRef } from "react";
 import { Mail, MapPin, Globe, ArrowRight, CheckCircle2, X, AlertCircle } from "lucide-react";
 
@@ -116,6 +117,7 @@ export default function ContactCTA({ isOpen: externalIsOpen, onClose: externalOn
 
       if (response.ok && data.success) {
         setSubmitted(true);
+        track("contact_submit", { source: "ContactCTA" });
       } else {
         setErrorMessage(data.error || "Failed to send message. Please check your details.");
       }

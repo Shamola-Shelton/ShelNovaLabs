@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { CaseStudy } from "@/data/projectsData";
+import { bracketToNumber } from "@/data/downloads";
 import s from "@/app/studio.module.css";
 
 type Filter = "all" | "game" | "app" | "ai" | "web";
@@ -56,9 +57,11 @@ export default function Catalog({ projects }: { projects: CaseStudy[] }) {
             <li key={p.id} className={s.row}>
               <span className={s.rank}>{String(i + 1).padStart(2, "0")}</span>
               <Link href={`/projects/${p.id}`} className={s.thumb} style={{ ["--tint" as string]: p.accentColor }} tabIndex={-1} aria-hidden="true">
-                {p.imageSrc
-                  ? <Image src={p.imageSrc} alt="" fill sizes="56px" />
-                  : <span>{p.name.charAt(0)}</span>}
+                {p.iconSrc
+                  ? <Image src={p.iconSrc} alt="" fill sizes="56px" />
+                  : p.imageSrc
+                    ? <Image src={p.imageSrc} alt="" fill sizes="56px" />
+                    : <span>{p.name.charAt(0)}</span>}
               </Link>
               <div className={s.rowBody}>
                 <h3><Link href={`/projects/${p.id}`}>{p.name}</Link></h3>
@@ -69,6 +72,9 @@ export default function Catalog({ projects }: { projects: CaseStudy[] }) {
                     {p.status === "live" ? "● Live" : "In progress"}
                   </span>
                   {p.platforms && p.platforms !== "Web" && <span className="snl-chip snl-chip--neutral">{p.platforms}</span>}
+                  {p.downloads && bracketToNumber(p.downloads) >= 10 && (
+                    <span className="snl-chip snl-chip--neutral" title="Google Play downloads">↓ {p.downloads}</span>
+                  )}
                   {p.storeLinks?.playStore && (
                     <a className={s.storeLink} href={p.storeLinks.playStore} target="_blank" rel="noopener noreferrer">
                       Google Play <ArrowUpRight size={13} aria-hidden="true" />

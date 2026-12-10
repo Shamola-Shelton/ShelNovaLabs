@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/track";
 import { useState } from "react";
 import { ArrowRight, CheckCircle2, AlertCircle } from "lucide-react";
 
@@ -37,6 +38,7 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
 
       if (response.ok && data.success) {
         setSubmitted(true);
+        track("contact_submit", { source: "ContactForm" });
       } else {
         setErrorMessage(data.error || "Failed to send message. Please check your details.");
       }
