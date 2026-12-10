@@ -68,7 +68,7 @@ export default async function ProjectPage({
   };
 
   return (
-    <div className="min-h-screen bg-[#08090B] text-[#F5F5F2] selection:bg-[#635BFF]/30 selection:text-[#F5F5F2]">
+    <div className="min-h-screen bg-snl-bg text-snl-text selection:bg-snl-accent/15 selection:text-snl-text">
       <JsonLd data={breadcrumbJsonLd} />
       <JsonLd data={productJsonLd} />
       <Navbar />
@@ -136,7 +136,7 @@ export default async function ProjectPage({
 
           {/* Challenge / Approach / Result */}
           <div className="space-y-6 mt-12">
-            <div className="bg-[#0D0F12] border border-snl-border p-6 sm:p-8 rounded-xl space-y-3">
+            <div className="bg-snl-bg-sec border border-snl-border p-6 sm:p-8 rounded-xl space-y-3">
               <h2 className="font-heading text-sm font-mono uppercase tracking-wider text-snl-accent flex items-center gap-2">
                 <ShieldAlert className="w-4 h-4" />
                 The Challenge
@@ -146,7 +146,7 @@ export default async function ProjectPage({
               </p>
             </div>
 
-            <div className="bg-[#0D0F12] border border-snl-border p-6 sm:p-8 rounded-xl space-y-3">
+            <div className="bg-snl-bg-sec border border-snl-border p-6 sm:p-8 rounded-xl space-y-3">
               <h2 className="font-heading text-sm font-mono uppercase tracking-wider text-snl-accent flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4" />
                 Our Approach
@@ -156,7 +156,7 @@ export default async function ProjectPage({
               </p>
             </div>
 
-            <div className="bg-[#0D0F12] border border-snl-border p-6 sm:p-8 rounded-xl space-y-3">
+            <div className="bg-snl-bg-sec border border-snl-border p-6 sm:p-8 rounded-xl space-y-3">
               <h2 className="font-heading text-sm font-mono uppercase tracking-wider text-emerald-400 flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4" />
                 The Result
@@ -280,7 +280,7 @@ export default async function ProjectPage({
                   <Link
                     key={service.slug}
                     href={`/services/${service.slug}`}
-                    className="group flex items-center justify-between gap-4 bg-[#0D0F12] border border-snl-border hover:border-snl-accent/40 rounded-xl p-6 transition-colors"
+                    className="group flex items-center justify-between gap-4 bg-snl-bg-sec border border-snl-border hover:border-snl-accent/40 rounded-xl p-6 transition-colors"
                   >
                     <div>
                       <h3 className="font-heading font-bold text-snl-text group-hover:text-snl-accent transition-colors">

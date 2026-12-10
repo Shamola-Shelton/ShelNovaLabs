@@ -18,7 +18,7 @@ export default function ArticleWebsiteVsWebAppContent() {
         <p>
           Confusing these two terms leads to unrealistic project timelines, under-budgeted bids, and failed software projects. If you hire a team to build a &ldquo;website&rdquo; when your business model actually requires a &ldquo;web application,&rdquo; you often end up with a fragile WordPress site held together by 40 conflicting plugins that crashes under real user traffic.
         </p>
-        <div className="bg-[#111318] border-l-4 border-snl-accent p-5 rounded-r-xl my-6">
+        <div className="bg-snl-card border-l-4 border-snl-accent p-5 rounded-r-xl my-6">
           <p className="text-sm italic text-snl-text font-medium">
             &ldquo;A website is a digital storefront designed for people to read and discover. A web application is an interactive software tool designed for people to perform tasks and get work done.&rdquo;
           </p>
@@ -37,14 +37,14 @@ export default function ArticleWebsiteVsWebAppContent() {
         {/* Comparison Table */}
         <div className="overflow-x-auto border border-snl-border rounded-xl">
           <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="bg-[#111318] border-b border-snl-border text-snl-text font-mono uppercase text-[11px]">
+            <thead className="bg-snl-card border-b border-snl-border text-snl-text font-mono uppercase text-[11px]">
               <tr>
                 <th className="p-4">Feature Dimension</th>
                 <th className="p-4 text-snl-muted">Standard Website</th>
                 <th className="p-4 text-snl-accent">Custom Web Application</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-snl-border bg-[#0D0F12] text-snl-muted">
+            <tbody className="divide-y divide-snl-border bg-snl-bg-sec text-snl-muted">
               <tr>
                 <td className="p-4 font-semibold text-snl-text">Primary Purpose</td>
                 <td className="p-4">Deliver marketing information, brand credibility, and contact details</td>
@@ -89,7 +89,7 @@ export default function ArticleWebsiteVsWebAppContent() {
           You do not need to over-engineer an expensive web application if your core commercial objective is brand presence, authority, and lead generation.
         </p>
 
-        <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-6 space-y-4">
+        <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-6 space-y-4">
           <h3 className="font-heading font-bold text-base text-snl-text">
             A website is the ideal choice for:
           </h3>
@@ -120,7 +120,7 @@ export default function ArticleWebsiteVsWebAppContent() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5 space-y-2">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5 space-y-2">
             <h3 className="font-heading font-bold text-sm text-snl-text">
               1. Multi-Tenant SaaS Platforms
             </h3>
@@ -129,7 +129,7 @@ export default function ArticleWebsiteVsWebAppContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5 space-y-2">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5 space-y-2">
             <h3 className="font-heading font-bold text-sm text-snl-text">
               2. Internal Business Operations (ERPs &amp; CRM)
             </h3>
@@ -142,7 +142,7 @@ export default function ArticleWebsiteVsWebAppContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5 space-y-2">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5 space-y-2">
             <h3 className="font-heading font-bold text-sm text-snl-text">
               3. Data Intelligence &amp; Analytics
             </h3>
@@ -155,7 +155,7 @@ export default function ArticleWebsiteVsWebAppContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5 space-y-2">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5 space-y-2">
             <h3 className="font-heading font-bold text-sm text-snl-text">
               4. AI Workflow Engines
             </h3>
@@ -183,7 +183,7 @@ export default function ArticleWebsiteVsWebAppContent() {
         </p>
 
         <div className="space-y-3">
-          <div className="bg-[#0D0F12] border border-red-500/20 rounded-xl p-4 flex items-start gap-3">
+          <div className="bg-snl-bg-sec border border-red-500/20 rounded-xl p-4 flex items-start gap-3">
             <XCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-semibold text-snl-text">Extreme Security Vulnerabilities</p>
@@ -193,7 +193,7 @@ export default function ArticleWebsiteVsWebAppContent() {
             </div>
           </div>
 
-          <div className="bg-[#0D0F12] border border-red-500/20 rounded-xl p-4 flex items-start gap-3">
+          <div className="bg-snl-bg-sec border border-red-500/20 rounded-xl p-4 flex items-start gap-3">
             <XCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-semibold text-snl-text">Database Lock-In &amp; Sluggish Performance</p>
@@ -203,7 +203,7 @@ export default function ArticleWebsiteVsWebAppContent() {
             </div>
           </div>
 
-          <div className="bg-[#0D0F12] border border-red-500/20 rounded-xl p-4 flex items-start gap-3">
+          <div className="bg-snl-bg-sec border border-red-500/20 rounded-xl p-4 flex items-start gap-3">
             <XCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-semibold text-snl-text">Inability to Add Custom Logic</p>
@@ -225,7 +225,7 @@ export default function ArticleWebsiteVsWebAppContent() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5 space-y-3">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5 space-y-3">
             <span className="text-xs font-mono text-snl-accent font-semibold uppercase">For Marketing Websites</span>
             <h3 className="font-heading font-bold text-snl-text text-base">Next.js 16 + Tailwind CSS v4</h3>
             <p className="text-xs text-snl-muted leading-relaxed">
@@ -233,7 +233,7 @@ export default function ArticleWebsiteVsWebAppContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5 space-y-3">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5 space-y-3">
             <span className="text-xs font-mono text-emerald-400 font-semibold uppercase">For Web Applications</span>
             <h3 className="font-heading font-bold text-snl-text text-base">React 19 + TypeScript + Go / Node + PostgreSQL</h3>
             <p className="text-xs text-snl-muted leading-relaxed">
@@ -245,11 +245,11 @@ export default function ArticleWebsiteVsWebAppContent() {
         <div className="pt-2">
           <p className="text-sm text-snl-muted">
             Ready to explore the right engineering path for your product? See our{" "}
-            <Link href="/services/web-applications" className="text-snl-accent font-semibold underline hover:text-white">
+            <Link href="/services/web-applications" className="text-snl-accent font-semibold underline hover:text-snl-accent-hover">
               Web Application Development Services
             </Link>{" "}
             or our comprehensive{" "}
-            <Link href="/services/product-engineering" className="text-snl-accent font-semibold underline hover:text-white">
+            <Link href="/services/product-engineering" className="text-snl-accent font-semibold underline hover:text-snl-accent-hover">
               Product Engineering Services
             </Link>
             .

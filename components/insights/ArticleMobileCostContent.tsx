@@ -18,7 +18,7 @@ export default function ArticleMobileCostContent() {
         <p>
           In this guide, we break down what mobile application development actually costs in Kenya, how modern cross-platform engineering (Flutter) cuts development costs by nearly half, and the critical architectural decisions that separate top-ranking apps from abandoned projects.
         </p>
-        <div className="bg-[#111318] border-l-4 border-snl-accent p-5 rounded-r-xl my-6">
+        <div className="bg-snl-card border-l-4 border-snl-accent p-5 rounded-r-xl my-6">
           <p className="text-sm italic text-snl-text font-medium">
             &ldquo;When building applications like BibleWise (an AI Bible coach) and Kadi Classic (real-time multiplayer), we learned that the biggest cost driver isn&apos;t drawing screens — it is state management, offline resilience, and backend sync architecture.&rdquo;
           </p>
@@ -35,7 +35,7 @@ export default function ArticleMobileCostContent() {
         </p>
 
         <div className="space-y-4">
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5">
             <h3 className="font-heading font-bold text-snl-text text-base">
               1. Platform Support (iOS, Android, or Both)
             </h3>
@@ -44,7 +44,7 @@ export default function ArticleMobileCostContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5">
             <h3 className="font-heading font-bold text-snl-text text-base">
               2. Backend Infrastructure &amp; Cloud APIs
             </h3>
@@ -53,20 +53,20 @@ export default function ArticleMobileCostContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5">
             <h3 className="font-heading font-bold text-snl-text text-base">
               3. Offline-First Architecture &amp; Local Caching
             </h3>
             <p className="text-sm text-snl-muted mt-1.5">
               In Kenya and East Africa, mobile network connectivity fluctuates frequently. Apps that crash or show empty white screens when offline lose users immediately. Building local SQLite/Hive caching and background synchronization engines (as we built for{" "}
-              <Link href="/projects/nyimbo-za-jeshi" className="text-snl-accent underline hover:text-white">
+              <Link href="/projects/nyimbo-za-jeshi" className="text-snl-accent underline hover:text-snl-accent-hover">
                 Nyimbo za Jeshi
               </Link>
               ) requires thoughtful data conflict resolution.
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5">
             <h3 className="font-heading font-bold text-snl-text text-base">
               4. Payment Gateways &amp; Third-Party Services
             </h3>
@@ -75,13 +75,13 @@ export default function ArticleMobileCostContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5">
             <h3 className="font-heading font-bold text-snl-text text-base">
               5. AI Integrations &amp; Real-Time Systems
             </h3>
             <p className="text-sm text-snl-muted mt-1.5">
               Incorporating LLM conversational coaches, RAG search pipelines, or real-time IoT WebSocket telemetry (like{" "}
-              <Link href="/projects/gist-and-gain" className="text-snl-accent underline hover:text-white">
+              <Link href="/projects/gist-and-gain" className="text-snl-accent underline hover:text-snl-accent-hover">
                 Gist &amp; Gain
               </Link>{" "}
               and Kadi Classic) involves prompt routing, vector embeddings, and sub-50ms sync latency engineering.
@@ -101,7 +101,7 @@ export default function ArticleMobileCostContent() {
 
         <div className="space-y-5">
           {/* Tier 1 */}
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-6 hover:border-snl-accent/40 transition-colors">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-6 hover:border-snl-accent/40 transition-colors">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-snl-border pb-4">
               <div>
                 <span className="text-xs font-mono text-snl-accent font-semibold uppercase">
@@ -140,7 +140,7 @@ export default function ArticleMobileCostContent() {
           </div>
 
           {/* Tier 2 */}
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-6 hover:border-snl-accent/40 transition-colors">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-6 hover:border-snl-accent/40 transition-colors">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-snl-border pb-4">
               <div>
                 <span className="text-xs font-mono text-snl-accent font-semibold uppercase">
@@ -183,7 +183,7 @@ export default function ArticleMobileCostContent() {
           </div>
 
           {/* Tier 3 */}
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-6 hover:border-snl-accent/40 transition-colors">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-6 hover:border-snl-accent/40 transition-colors">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-snl-border pb-4">
               <div>
                 <span className="text-xs font-mono text-snl-accent font-semibold uppercase">
@@ -236,14 +236,14 @@ export default function ArticleMobileCostContent() {
             Looking to engineer a world-class mobile app for iOS and Android? Check out our{" "}
             <Link
               href="/services/mobile-applications"
-              className="text-snl-accent font-semibold underline hover:text-white"
+              className="text-snl-accent font-semibold underline hover:text-snl-accent-hover"
             >
               Mobile Application Development Services
             </Link>{" "}
             or view our live apps in our{" "}
             <Link
               href="/projects"
-              className="text-snl-accent font-semibold underline hover:text-white"
+              className="text-snl-accent font-semibold underline hover:text-snl-accent-hover"
             >
               Projects Portfolio
             </Link>
@@ -262,7 +262,7 @@ export default function ArticleMobileCostContent() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5 space-y-3">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5 space-y-3">
             <span className="text-xs font-mono text-snl-accent uppercase tracking-wider">
               1. Single Codebase, Dual Store Presence
             </span>
@@ -274,7 +274,7 @@ export default function ArticleMobileCostContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5 space-y-3">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5 space-y-3">
             <span className="text-xs font-mono text-snl-accent uppercase tracking-wider">
               2. 60 FPS Native Performance
             </span>
@@ -298,7 +298,7 @@ export default function ArticleMobileCostContent() {
         </p>
 
         <div className="space-y-3">
-          <div className="flex items-start gap-3 bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="flex items-start gap-3 bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <CheckCircle2 className="w-5 h-5 text-snl-accent shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-semibold text-snl-text">
@@ -310,7 +310,7 @@ export default function ArticleMobileCostContent() {
             </div>
           </div>
 
-          <div className="flex items-start gap-3 bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="flex items-start gap-3 bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <CheckCircle2 className="w-5 h-5 text-snl-accent shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-semibold text-snl-text">
@@ -322,7 +322,7 @@ export default function ArticleMobileCostContent() {
             </div>
           </div>
 
-          <div className="flex items-start gap-3 bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="flex items-start gap-3 bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <CheckCircle2 className="w-5 h-5 text-snl-accent shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-semibold text-snl-text">
@@ -350,7 +350,7 @@ export default function ArticleMobileCostContent() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <h3 className="font-heading font-bold text-snl-text text-sm">
               📱 Bespoke Ergonomic UI/UX
             </h3>
@@ -359,7 +359,7 @@ export default function ArticleMobileCostContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <h3 className="font-heading font-bold text-snl-text text-sm">
               ⚡ High-Speed Local Caching
             </h3>
@@ -368,7 +368,7 @@ export default function ArticleMobileCostContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <h3 className="font-heading font-bold text-snl-text text-sm">
               💳 Flawless M-Pesa &amp; Card Checkouts
             </h3>
@@ -377,7 +377,7 @@ export default function ArticleMobileCostContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <h3 className="font-heading font-bold text-snl-text text-sm">
               🚀 Guaranteed Store Approval
             </h3>

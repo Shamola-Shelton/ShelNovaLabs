@@ -38,7 +38,7 @@ export default function InsightsFeed({ articles }: InsightsFeedProps) {
               className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium tracking-wide transition-all duration-200 shrink-0 ${
                 isActive
                   ? "bg-snl-accent text-white shadow-lg shadow-snl-accent/25 scale-[1.02]"
-                  : "bg-[#0D0F12] border border-snl-border text-snl-muted hover:text-snl-text hover:border-snl-border-light"
+                  : "bg-snl-bg-sec border border-snl-border text-snl-muted hover:text-snl-text hover:border-snl-border-light"
               }`}
             >
               {category}
@@ -51,7 +51,7 @@ export default function InsightsFeed({ articles }: InsightsFeedProps) {
       {featuredArticle &&
         (selectedCategory === "All" ||
           selectedCategory === featuredArticle.category) && (
-          <div className="relative group overflow-hidden bg-gradient-to-b from-[#111318] to-[#0D0F12] border border-snl-border hover:border-snl-accent/50 rounded-2xl p-6 sm:p-10 transition-all duration-300">
+          <div className="relative group overflow-hidden bg-gradient-to-b from-snl-bg-sec to-snl-bg-sec border border-snl-border hover:border-snl-accent/50 rounded-2xl p-6 sm:p-10 transition-all duration-300">
             <div className="absolute top-0 right-0 w-96 h-96 bg-snl-accent/5 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
 
             <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
@@ -132,7 +132,7 @@ export default function InsightsFeed({ articles }: InsightsFeedProps) {
           {filteredArticles.map((article) => (
             <article
               key={article.slug}
-              className="group flex flex-col justify-between bg-[#0D0F12] border border-snl-border hover:border-snl-accent/40 rounded-xl p-6 sm:p-7 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-snl-accent/5"
+              className="group flex flex-col justify-between bg-snl-bg-sec border border-snl-border hover:border-snl-accent/40 rounded-xl p-6 sm:p-7 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-snl-accent/5"
             >
               <div className="space-y-3.5">
                 <div className="flex items-center justify-between gap-2">

@@ -1,279 +1,231 @@
 @import "tailwindcss";
 
+/* ─────────────────────────────────────────────────────────────
+   ShelNova Labs design system
+   Warm paper + ink, with cobalt taken from the logo's nova star.
+   Every text colour below passes WCAG AA on bg, bg-sec and card.
+   ───────────────────────────────────────────────────────────── */
 @theme {
-  /* Brand color tokens - Apple x Linear x Vercel palette */
-  --color-snl-bg: #08090B;
-  --color-snl-bg-sec: #0D0F12;
-  --color-snl-card: #111318;
-  --color-snl-card-hover: #161920;
-  --color-snl-border: #24272D;
-  --color-snl-border-light: #2e323b;
-  --color-snl-text: #F5F5F2;
-  --color-snl-muted: #A1A1AA;
-  --color-snl-subtle: #8B8E96;
-  --color-snl-accent: #7B74FF;
-  --color-snl-accent-hover: #6A61E8;
+  --color-snl-bg: #FAFAF7;
+  --color-snl-bg-sec: #F3F2EE;
+  --color-snl-card: #FFFFFF;
+  --color-snl-card-hover: #F7F6F2;
+  --color-snl-border: #E6E4DE;
+  --color-snl-border-light: #D6D3CB;
+  --color-snl-text: #0B0B0F;
+  --color-snl-muted: #55565F;
+  --color-snl-subtle: #6B6B74;
+  --color-snl-accent: #1D3BF0;
+  --color-snl-accent-hover: #1530C9;
+  --color-snl-violet: #5B3DF5;
+  --color-snl-ink: #0B0B0F;
+  --color-snl-amber: #B4530A;
+  --color-snl-green: #0F7A3D;
 
-  /* Fonts */
   --font-heading: var(--font-space-grotesk), system-ui, sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), monospace;
 }
 
+:root {
+  --snl-shadow-sm: 0 1px 2px rgba(11, 11, 15, .04), 0 1px 1px rgba(11, 11, 15, .03);
+  --snl-shadow-md: 0 1px 2px rgba(11, 11, 15, .04), 0 8px 24px -8px rgba(11, 11, 15, .10);
+  --snl-shadow-lg: 0 2px 4px rgba(11, 11, 15, .04), 0 24px 48px -16px rgba(11, 11, 15, .18);
+  --snl-ease: cubic-bezier(.16, 1, .3, 1);
+}
+
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
+  scroll-padding-top: 88px;
 }
 
 body {
-  background-color: #08090B;
-  color: #F5F5F2;
-  font-family: var(--font-inter), sans-serif;
+  background-color: var(--color-snl-bg);
+  color: var(--color-snl-text);
+  font-family: var(--font-inter), system-ui, sans-serif;
   overflow-x: hidden;
+  text-rendering: optimizeLegibility;
 }
 
-/* Accessible focus indicators */
 :focus-visible {
-  outline: 2px solid #7B74FF;
-  outline-offset: 2px;
-  border-radius: 2px;
+  outline: 2px solid var(--color-snl-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-/* Skip link for keyboard users */
 .skip-link {
   position: absolute;
   left: -9999px;
   top: 0;
   z-index: 100;
-  padding: 0.75rem 1.25rem;
-  background: #7B74FF;
-  color: #ffffff;
+  padding: .75rem 1.25rem;
+  background: var(--color-snl-ink);
+  color: #fff;
   font-weight: 600;
-  border-radius: 0 0 0.5rem 0;
+  border-radius: 0 0 .5rem 0;
 }
-.skip-link:focus {
-  left: 0;
-}
+.skip-link:focus { left: 0; }
 
-/* Reduced motion */
+::selection { background: rgba(29, 59, 240, .16); color: var(--color-snl-text); }
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: .01ms !important;
     scroll-behavior: auto !important;
   }
 }
 
-/* Subtle dot-grid hero background */
-.hero-grid {
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 32px 32px;
+/* ── Site header ─────────────────────────────────────────────── */
+.snl-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(250, 250, 247, .82);
+  backdrop-filter: saturate(1.6) blur(14px);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s, background .2s;
+}
+.snl-nav[data-scrolled="true"] { border-color: var(--color-snl-border); background: rgba(250, 250, 247, .92); }
+.snl-nav__inner { width: min(100% - 40px, 1180px); margin-inline: auto; height: 68px; display: flex; align-items: center; gap: 28px; }
+.snl-nav__brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.snl-nav__brand img { width: 30px; height: auto; }
+.snl-nav__brand strong { font: 600 17px/1 var(--font-heading); letter-spacing: -.03em; }
+.snl-nav__links { display: flex; align-items: center; gap: 4px; margin-inline: auto; }
+.snl-nav__links a { padding: 8px 12px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--color-snl-muted); transition: color .15s, background .15s; }
+.snl-nav__links a:hover { color: var(--color-snl-text); background: var(--color-snl-bg-sec); }
+.snl-nav__links a[aria-current="page"] { color: var(--color-snl-text); background: var(--color-snl-bg-sec); }
+.snl-nav__actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.snl-nav__ghost { padding: 9px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--color-snl-text); }
+.snl-nav__ghost:hover { background: var(--color-snl-bg-sec); }
+.snl-nav__toggle { display: none; margin-left: auto; border: 1px solid var(--color-snl-border); background: var(--color-snl-card); color: var(--color-snl-text); padding: 8px; border-radius: 10px; }
+.snl-nav__mobile { display: none; }
+
+@media (max-width: 920px) {
+  .snl-nav__links, .snl-nav__actions { display: none; }
+  .snl-nav__toggle { display: grid; place-items: center; }
+  .snl-nav__mobile { display: grid; gap: 2px; width: min(100% - 40px, 1180px); margin: 0 auto; padding: 8px 0 20px; }
+  .snl-nav__mobile a { padding: 12px 4px; font: 500 17px var(--font-heading); border-bottom: 1px solid var(--color-snl-border); }
+  .snl-nav__mobile .snl-btn { margin-top: 14px; justify-content: center; border-bottom: 0; }
 }
 
-/* Glassmorphic surface utility */
-.glass-panel {
-  background: rgba(17, 19, 24, 0.75);
-  backdrop-filter: blur(16px);
-  border: 1px solid #24272D;
+/* ── Buttons & chips (shared) ────────────────────────────────── */
+.snl-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 20px; border-radius: 999px;
+  font: 600 14.5px/1 var(--font-inter), sans-serif; letter-spacing: -.005em;
+  transition: transform .2s var(--snl-ease), background .2s, box-shadow .2s, border-color .2s;
+  white-space: nowrap;
 }
+.snl-btn:active { transform: translateY(1px); }
+.snl-btn--ink { background: var(--color-snl-ink); color: #fff; box-shadow: var(--snl-shadow-md); }
+.snl-btn--ink:hover { background: #24242b; transform: translateY(-1px); }
+.snl-btn--line { background: var(--color-snl-card); color: var(--color-snl-text); border: 1px solid var(--color-snl-border-light); }
+.snl-btn--line:hover { border-color: var(--color-snl-text); }
+.snl-btn--sm { padding: 9px 15px; font-size: 13.5px; }
 
-/* Glow effects */
-.glow-accent {
-  box-shadow: 0 0 50px -10px rgba(99, 91, 255, 0.25);
+.snl-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px; border-radius: 999px; border: 1px solid;
+  font: 500 12px/1.5 var(--font-inter), sans-serif; white-space: nowrap;
 }
+.snl-chip--neutral { background: var(--color-snl-bg-sec); border-color: transparent; color: #3c3d45; }
+.snl-chip--live { background: #ECFAF1; border-color: #C9EED7; color: var(--color-snl-green); }
+.snl-chip--dev { background: #FFF6EC; border-color: #FBDDBA; color: var(--color-snl-amber); }
+.snl-chip--game { background: #FFF6EC; border-color: #FBDDBA; color: var(--color-snl-amber); }
+.snl-chip--ai { background: #F2EFFF; border-color: #DCD3FF; color: var(--color-snl-violet); }
+.snl-chip--app { background: #EEF2FF; border-color: #D3DCFF; color: var(--color-snl-accent); }
+.snl-chip--web { background: #ECF8FB; border-color: #C5E8F0; color: #0B6478; }
 
-.glow-card {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.glow-card:hover {
-  border-color: rgba(99, 91, 255, 0.4);
-  box-shadow: 0 10px 30px -10px rgba(99, 91, 255, 0.15);
-  transform: translateY(-2px);
-}
+/* ── Footer ──────────────────────────────────────────────────── */
+.snl-footer { border-top: 1px solid var(--color-snl-border); background: var(--color-snl-bg-sec); color: var(--color-snl-muted); font-size: 14px; }
+.snl-footer__inner { width: min(100% - 40px, 1180px); margin-inline: auto; padding: 64px 0 28px; }
+.snl-footer__grid { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 40px; }
+.snl-footer__brand { display: flex; align-items: center; gap: 10px; color: var(--color-snl-text); }
+.snl-footer__brand img { width: 30px; height: auto; }
+.snl-footer__brand strong { font: 600 18px var(--font-heading); letter-spacing: -.03em; }
+.snl-footer__about { margin-top: 14px; max-width: 300px; line-height: 1.65; }
+.snl-footer h2 { font: 600 13px var(--font-inter); color: var(--color-snl-text); margin-bottom: 14px; }
+.snl-footer ul { display: grid; gap: 10px; }
+.snl-footer a { transition: color .15s; }
+.snl-footer a:hover { color: var(--color-snl-text); }
+.snl-footer__bottom { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--color-snl-border); display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font-size: 13px; }
+.snl-footer__bottom nav { display: flex; flex-wrap: wrap; gap: 18px; }
+@media (max-width: 900px) { .snl-footer__grid { grid-template-columns: 1fr 1fr; } .snl-footer__grid > :first-child { grid-column: 1 / -1; } }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+/* ── Shared CTA band (ContactCTA) ────────────────────────────── */
+.snl-cta {
+  position: relative; overflow: hidden; isolation: isolate;
+  border-radius: 28px; padding: clamp(36px, 6vw, 72px);
+  background: var(--color-snl-ink); color: #fff;
 }
-::-webkit-scrollbar-track {
-  background: #08090B;
+.snl-cta::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(600px 300px at 85% 0%, rgba(29, 59, 240, .55), transparent 70%),
+    radial-gradient(500px 260px at 0% 100%, rgba(91, 61, 245, .35), transparent 70%);
 }
-::-webkit-scrollbar-thumb {
-  background: #24272D;
-  border-radius: 4px;
+.snl-cta::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .35;
+  background-image: radial-gradient(rgba(255, 255, 255, .22) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to left, #000, transparent 70%);
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #635BFF;
-}
+.snl-cta h2 { font: 600 clamp(32px, 5vw, 56px)/1.04 var(--font-heading); letter-spacing: -.045em; max-width: 18ch; text-wrap: balance; }
+.snl-cta p { margin-top: 16px; color: #C9CAD3; font-size: 17px; line-height: 1.6; max-width: 46ch; }
+.snl-cta .snl-btn--light { background: #fff; color: var(--color-snl-ink); }
+.snl-cta .snl-btn--light:hover { background: #E8EBFF; transform: translateY(-1px); }
+.snl-cta .snl-btn--glass { background: rgba(255, 255, 255, .08); color: #fff; border: 1px solid rgba(255, 255, 255, .18); }
+.snl-cta .snl-btn--glass:hover { background: rgba(255, 255, 255, .14); }
+.snl-cta__meta { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 36px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 14px; color: #C9CAD3; }
+.snl-cta__meta a:hover { color: #fff; }
 
-/* Selection */
-::selection {
-  background: rgba(99, 91, 255, 0.3);
-  color: #F5F5F2;
-}
-
-/* A quiet orbital motif gives the homepage a distinct studio identity. */
-.hero-grid {
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
-    radial-gradient(ellipse at 72% 30%, rgba(123, 116, 255, 0.08), transparent 56%);
-  background-size: 34px 34px, 100% 100%;
-  mask-image: linear-gradient(to bottom, black 0%, black 72%, transparent 100%);
-}
-
-.hero-gradient-text {
-  color: transparent;
-  background: linear-gradient(110deg, #b7b3ff 4%, #8c86ff 42%, #65d8ef 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-}
-
-.hero-stage::before {
-  content: "";
-  position: absolute;
-  inset: 5% 4%;
-  border: 1px solid rgba(168, 163, 255, 0.16);
-  border-radius: 999px;
-  transform: rotate(-24deg);
-  pointer-events: none;
-}
-
-.hero-orbit {
-  position: absolute;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 999px;
-  pointer-events: none;
-}
-
-.hero-orbit-one {
-  inset: 10% 1%;
-  transform: rotate(29deg);
-}
-
-.hero-orbit-two {
-  inset: 2% 13%;
-  border-color: rgba(123, 116, 255, 0.12);
-  transform: rotate(-33deg);
-}
-
-
-/* Shared portfolio pages use the same quiet, framed layout as the home page. */
+/* ── Inner pages ─────────────────────────────────────────────────
+   Pages written as Tailwind markup share one airy frame. This layer
+   only sets width, rhythm and type; colour comes from the tokens. */
 [data-snl-page] {
-  --snl-home-line: #303033;
-  --snl-home-muted: #a0a0a7;
-  --snl-home-accent: #c3b3fc;
   box-sizing: border-box;
-  width: min(100%, 800px);
-  min-height: calc(100vh - 74px);
+  width: min(100% - 40px, 1180px);
   margin-inline: auto;
-  padding: 104px 28px 58px !important;
-  border-inline: 1px dashed #252528;
-  background: #111112;
-  color: #ededee;
-  font-size: 14px;
+  padding: 72px 0 40px !important;
+  font-size: 16px;
   line-height: 1.7;
 }
+[data-snl-page] h1, [data-snl-page] h2, [data-snl-page] h3 { font-family: var(--font-heading); letter-spacing: -.035em; }
+[data-snl-page] h1 { font-size: clamp(40px, 6vw, 68px) !important; line-height: 1.02 !important; font-weight: 600 !important; }
+[data-snl-page] h2 { font-weight: 600 !important; }
+[data-snl-page] h3 { font-weight: 600 !important; }
+[data-snl-page] [class*="tracking-widest"] { letter-spacing: .12em; }
+[data-snl-page] [class*="rounded-2xl"] { border-radius: 20px; }
+[data-snl-page] [class*="rounded-xl"] { border-radius: 14px; }
+[data-snl-page] a[class*="bg-snl-card"], [data-snl-page] a[class*="bg-snl-bg-sec"], [data-snl-page] div[class*="bg-snl-bg-sec"] { box-shadow: var(--snl-shadow-sm); }
+[data-snl-page] a[class*="bg-snl-bg-sec"], [data-snl-page] a[class*="bg-snl-card"] { transition: box-shadow .3s var(--snl-ease), transform .3s var(--snl-ease), border-color .3s; }
+[data-snl-page] a[class*="bg-snl-bg-sec"]:hover, [data-snl-page] a[class*="bg-snl-card"]:hover { box-shadow: var(--snl-shadow-lg); }
+[data-snl-page] [class*="bg-snl-bg-sec"] { background-color: var(--color-snl-card); }
+[data-snl-page] a[class*="bg-snl-accent"] { background: var(--color-snl-ink); color: #fff; text-transform: none; letter-spacing: 0; box-shadow: var(--snl-shadow-md); }
+[data-snl-page] a[class*="bg-snl-accent"]:hover { background: #24242b; }
+[data-snl-page] input, [data-snl-page] textarea, [data-snl-page] select { background: var(--color-snl-card); border-radius: 12px; }
+@media (max-width: 640px) { [data-snl-page] { padding-top: 44px !important; } }
 
-[data-snl-page] > div { max-width: none !important; margin-inline: 0 !important; }
-[data-snl-page] h1,
-[data-snl-page] h2,
-[data-snl-page] h3 { font-family: var(--font-space-grotesk), system-ui, sans-serif; }
-[data-snl-page] h1 { font-size: clamp(30px, 5vw, 42px) !important; line-height: 1.18 !important; letter-spacing: -1.25px !important; font-weight: 600 !important; }
-[data-snl-page] h2 { font-size: clamp(20px, 3.5vw, 27px) !important; line-height: 1.3 !important; letter-spacing: -.55px; font-weight: 500 !important; }
-[data-snl-page] h3 { font-weight: 500 !important; }
-[data-snl-page] [class*="text-snl-accent"] { color: #c3b3fc; }
-[data-snl-page] [class*="text-snl-muted"], [data-snl-page] [class*="text-snl-subtle"] { color: #a0a0a7; }
-[data-snl-page] [class*="bg-[#08090B]"], [data-snl-page] [class*="bg-[#0D0F12]"], [data-snl-page] [class*="bg-snl-card"] { background-color: #18181a; }
-[data-snl-page] [class*="border-snl-border"] { border-color: #303033; }
-[data-snl-page] [class*="rounded-2xl"], [data-snl-page] [class*="rounded-xl"] { border-radius: 7px; }
-[data-snl-page] [class*="shadow-"] { box-shadow: none; }
-[data-snl-page] a[class*="bg-snl-accent"] { background: #e6ddfa; color: #211b2d; border-radius: 5px; }
-[data-snl-page] a[class*="bg-snl-accent"]:hover { background: #cbb6f8; }
-[data-snl-page] > div > [class*="max-w-"] { max-width: none !important; }
-[data-snl-page] > div > [class*="mb-16"] { margin-bottom: 34px; }
-[data-snl-page] > div > [class*="space-y-16"] { row-gap: 34px; }
-[data-snl-page] section[class*="mt-16"], [data-snl-page] section[class*="mt-20"] { margin-top: 34px; }
-[data-snl-page] input, [data-snl-page] textarea, [data-snl-page] select { border-radius: 5px; background: #111112; }
+/* ── Store policy pages: keep their published text, give it a calm reading frame ── */
+[data-snl-legal] { min-height: 100vh; background: var(--color-snl-bg); color: var(--color-snl-text); font-size: 16px; line-height: 1.75; }
+[data-snl-legal] > div:first-child { border-color: var(--color-snl-border); background: rgba(250, 250, 247, .9); }
+[data-snl-legal] > div:first-child > div { box-sizing: border-box; width: min(100%, 860px); max-width: 860px; min-height: 68px; height: auto; margin-inline: auto; padding: 14px 24px; }
+[data-snl-legal] > div:nth-child(2) { box-sizing: border-box; width: min(860px, calc(100% - 32px)); max-width: 860px; margin-inline: auto; padding: 56px 8px 72px; }
+[data-snl-legal] h1 { font-family: var(--font-heading); font-size: clamp(34px, 5vw, 48px) !important; font-weight: 600 !important; letter-spacing: -.04em; line-height: 1.08; }
+[data-snl-legal] h2 { font-family: var(--font-heading); font-size: 21px !important; font-weight: 600 !important; letter-spacing: -.02em; }
+[data-snl-legal] h3 { font-weight: 600 !important; }
+[data-snl-legal] section[class*="bg-"] { border-radius: 16px; }
+[data-snl-legal] .sticky { backdrop-filter: blur(12px); }
 
-.snl-inner-nav { position: relative; z-index: 20; background: #111112; color: #ededee; }
-.snl-inner-nav__inner { box-sizing: border-box; width: min(100%, 800px); margin: auto; padding: 20px 28px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-bottom:1px dashed #303033; }
-.snl-inner-nav__brand { color:#ededee; display:flex; flex-direction:column; line-height:1.35; white-space:nowrap; }
-.snl-inner-nav__brand strong { font-family:var(--font-space-grotesk),system-ui,sans-serif; font-size:14px; font-weight:600; letter-spacing:-.3px; }
-.snl-inner-nav__brand small { color:#a0a0a7; font:9px var(--font-jetbrains-mono),monospace; }
-.snl-inner-nav__links { display:flex; gap:20px; align-items:center; }
-.snl-inner-nav__links a,.snl-inner-nav__mobile a { font-size:11px; color:#a0a0a7; transition:color .2s; }
-.snl-inner-nav__links a:hover,.snl-inner-nav__mobile a:hover { color:#fff; }
-.snl-inner-nav__cta { display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border:1px dashed #49454e; border-radius:5px; color:#d1cdd8; font-size:10px; white-space:nowrap; }
-.snl-inner-nav__toggle { display:none; border:0; background:transparent; color:#dedbe3; padding:6px; }
-.snl-inner-nav__mobile { display:none; }
-.snl-inner-footer { box-sizing:border-box; width:min(100%,800px); margin:auto; padding:20px 28px 28px; border-top:1px dashed #303033; color:#a0a0a7; background:#111112; font:10px var(--font-jetbrains-mono),monospace; }
-.snl-inner-footer__top,.snl-inner-footer__bottom { display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; }
-.snl-inner-footer__top { padding-bottom:17px; border-bottom:1px dashed #303033; }
-.snl-inner-footer__name { color:#dedbe3; font-family:var(--font-space-grotesk),system-ui,sans-serif; font-size:12px; }
-.snl-inner-footer__links { display:flex; flex-wrap:wrap; gap:15px; }
-.snl-inner-footer a { color:#a0a0a7; }
-.snl-inner-footer a:hover { color:#fff; }
-.snl-inner-footer__bottom { padding-top:14px; font-size:9px; }
-.snl-inner-footer__social { display:flex; flex-wrap:wrap; gap:13px; }
-
-.snl-contact-cta { background:#111112 !important; border-color:#303033 !important; padding:42px 28px !important; }
-.snl-contact-cta > div:first-child { display:none; }
-.snl-contact-cta > div:nth-child(2) { width:min(100%,744px); margin-inline:auto; padding:28px; border:1px dashed #424045; background:radial-gradient(ellipse at 100% 0,#30283b66,transparent 70%),#18181a; text-align:left; }
-.snl-contact-cta > div:nth-child(2) > span { display:flex; align-items:center; gap:10px; color:#a0a0a7; font-size:9px; }
-.snl-contact-cta h2 { margin-top:20px; font-size:clamp(24px,4vw,32px) !important; font-weight:500 !important; }
-.snl-contact-cta p { margin:12px 0 20px; font-size:12px; }
-.snl-contact-cta button { border-radius:5px; background:#e6ddfa; color:#211b2d; text-transform:none; box-shadow:none; }
-.snl-contact-cta > div:nth-child(2) > div:last-child { justify-content:flex-start; border-color:#303033; }
-.snl-contact-cta [class*="text-snl-accent"] { color:#c3b3fc; }
-
-@media (max-width: 640px) {
-  [data-snl-page] { margin-inline: 14px; width:calc(100% - 28px); padding:86px 19px 42px !important; }
-  .snl-inner-nav__inner { padding:18px 20px; }
-  .snl-inner-nav__links,.snl-inner-nav__cta { display:none; }
-  .snl-inner-nav__toggle { display:block; }
-  .snl-inner-nav__mobile { display:flex; flex-direction:column; gap:15px; width:min(100%,800px); margin:auto; padding:17px 20px 22px; border-bottom:1px dashed #303033; background:#111112; }
-  .snl-inner-nav__mobile a { font-size:13px; }
-  .snl-inner-footer { padding-inline:20px; }
-  .snl-inner-footer__top,.snl-inner-footer__bottom { align-items:flex-start; }
-  .snl-contact-cta { padding:28px 14px !important; }
-  .snl-contact-cta > div:nth-child(2) { padding:20px; }
-}
-
-
-/* Store policy pages keep their published text and paths inside the same frame. */
-[data-snl-legal] { min-height:100vh; background:#111112; color:#ededee; font-size:14px; line-height:1.7; }
-[data-snl-legal] > div:first-child { border-color:#303033; background:rgba(17,17,18,.96); }
-[data-snl-legal] > div:first-child > div { box-sizing:border-box; width:min(100%,800px); max-width:800px; min-height:72px; height:auto; margin-inline:auto; padding:16px 28px; border-inline:1px dashed #252528; }
-[data-snl-legal] > div:nth-child(2) { box-sizing:border-box; width:min(800px,calc(100% - 28px)); max-width:800px; min-height:calc(100vh - 72px); margin-inline:auto; padding:42px 28px 58px; border-inline:1px dashed #252528; }
-[data-snl-legal] h1 { font-size:clamp(30px,5vw,40px) !important; font-weight:600 !important; letter-spacing:-1.2px; line-height:1.2; }
-[data-snl-legal] h2 { font-size:19px !important; font-weight:500 !important; letter-spacing:-.3px; }
-[data-snl-legal] h3 { font-weight:500 !important; }
-[data-snl-legal] [class*="text-snl-violet"], [data-snl-legal] [class*="text-snl-accent"] { color:#c3b3fc; }
-[data-snl-legal] [class*="text-snl-muted"], [data-snl-legal] [class*="text-snl-subtle"] { color:#a0a0a7; }
-[data-snl-legal] [class*="bg-snl-card"] { background:#18181a; }
-[data-snl-legal] [class*="border-snl-border"] { border-color:#303033; }
-[data-snl-legal] section[class*="bg-"] { border-radius:7px; }
-[data-snl-legal] a[class*="hover:border-snl-violet"]:hover { border-color:#70637e; }
-[data-snl-legal] .sticky { backdrop-filter:blur(12px); }
-@media(max-width:640px) {
-  [data-snl-legal] > div:first-child > div { padding:14px 20px; gap:12px; }
-  [data-snl-legal] > div:nth-child(2) { width:calc(100% - 28px); padding:30px 19px 42px; }
-}
-
-
-/* Monochrome treatment for photographic and product-screen assets. */
-img[src*=".jpg"], img[src*=".jpeg"], img[src*=".webp"] { filter: grayscale(1); }
-
-.founder-timeline { position:relative; display:grid; gap:0; margin:24px 0 0; padding:0; list-style:none; }
-.founder-timeline::before { content:""; position:absolute; left:17px; top:18px; bottom:22px; border-left:1px dashed #49454e; }
-.founder-timeline li { position:relative; display:grid; grid-template-columns:36px 1fr; gap:15px; padding:0 0 24px; }
-.founder-timeline__marker { z-index:1; display:grid; place-items:center; width:35px; height:35px; border:1px solid #49454e; border-radius:50%; background:#18181a; color:#c3b3fc; font:10px var(--font-jetbrains-mono),monospace; }
-.founder-timeline h3 { margin:2px 0 4px; color:#ededee; font:500 15px var(--font-space-grotesk),system-ui,sans-serif; }
-.founder-timeline p { color:#a0a0a7; font-size:12px; line-height:1.8; }
+/* ── About page timeline ─────────────────────────────────────── */
+.founder-timeline { position: relative; display: grid; margin: 24px 0 0; padding: 0; list-style: none; }
+.founder-timeline::before { content: ""; position: absolute; left: 17px; top: 18px; bottom: 22px; border-left: 1px dashed var(--color-snl-border-light); }
+.founder-timeline li { position: relative; display: grid; grid-template-columns: 36px 1fr; gap: 15px; padding: 0 0 24px; }
+.founder-timeline__marker { z-index: 1; display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid var(--color-snl-border-light); border-radius: 50%; background: var(--color-snl-card); color: var(--color-snl-accent); font: 11px var(--font-mono); }
+.founder-timeline h3 { margin: 2px 0 4px; color: var(--color-snl-text); font: 600 16px var(--font-heading); }
+.founder-timeline p { color: var(--color-snl-muted); font-size: 15px; line-height: 1.7; }

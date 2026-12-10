@@ -18,7 +18,7 @@ export default function ArticleChooseCompanyContent() {
         <p>
           Nearly <strong>60% of custom software projects</strong> in the region suffer from severe scope creep, delayed deliveries, or poor architectural foundations that require complete rewrites within 12 months.
         </p>
-        <div className="bg-[#111318] border-l-4 border-snl-accent p-5 rounded-r-xl my-6">
+        <div className="bg-snl-card border-l-4 border-snl-accent p-5 rounded-r-xl my-6">
           <p className="text-sm italic text-snl-text font-medium">
             &ldquo;The most expensive software you will ever build is the one you have to pay to build twice. Choosing an engineering partner based solely on the lowest quote is the fastest route to technical debt.&rdquo;
           </p>
@@ -35,7 +35,7 @@ export default function ArticleChooseCompanyContent() {
         </p>
 
         <div className="space-y-3">
-          <div className="bg-[#0D0F12] border border-red-500/20 rounded-xl p-4 flex items-start gap-3">
+          <div className="bg-snl-bg-sec border border-red-500/20 rounded-xl p-4 flex items-start gap-3">
             <XCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-semibold text-snl-text">Spaghetti Code &amp; Zero Documentation</p>
@@ -45,7 +45,7 @@ export default function ArticleChooseCompanyContent() {
             </div>
           </div>
 
-          <div className="bg-[#0D0F12] border border-red-500/20 rounded-xl p-4 flex items-start gap-3">
+          <div className="bg-snl-bg-sec border border-red-500/20 rounded-xl p-4 flex items-start gap-3">
             <XCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-semibold text-snl-text">Security Vulnerabilities &amp; Data Leaks</p>
@@ -55,7 +55,7 @@ export default function ArticleChooseCompanyContent() {
             </div>
           </div>
 
-          <div className="bg-[#0D0F12] border border-red-500/20 rounded-xl p-4 flex items-start gap-3">
+          <div className="bg-snl-bg-sec border border-red-500/20 rounded-xl p-4 flex items-start gap-3">
             <XCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-semibold text-snl-text">Hostage IP &amp; Deployment Lock-In</p>
@@ -77,7 +77,7 @@ export default function ArticleChooseCompanyContent() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5 space-y-2">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5 space-y-2">
             <div className="flex items-center gap-2 text-snl-accent">
               <Code2 className="w-5 h-5" />
               <h3 className="font-heading font-bold text-sm text-snl-text">1. Modern Tech Stack</h3>
@@ -87,7 +87,7 @@ export default function ArticleChooseCompanyContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5 space-y-2">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5 space-y-2">
             <div className="flex items-center gap-2 text-snl-accent">
               <Users className="w-5 h-5" />
               <h3 className="font-heading font-bold text-sm text-snl-text">2. Proven Shipping Track Record</h3>
@@ -97,7 +97,7 @@ export default function ArticleChooseCompanyContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5 space-y-2">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5 space-y-2">
             <div className="flex items-center gap-2 text-snl-accent">
               <ShieldCheck className="w-5 h-5" />
               <h3 className="font-heading font-bold text-sm text-snl-text">3. 100% IP &amp; Code Ownership</h3>
@@ -107,7 +107,7 @@ export default function ArticleChooseCompanyContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5 space-y-2">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5 space-y-2">
             <div className="flex items-center gap-2 text-snl-accent">
               <FileText className="w-5 h-5" />
               <h3 className="font-heading font-bold text-sm text-snl-text">4. Phased Milestone Scoping</h3>
@@ -117,7 +117,7 @@ export default function ArticleChooseCompanyContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5 space-y-2">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5 space-y-2">
             <div className="flex items-center gap-2 text-snl-accent">
               <Zap className="w-5 h-5" />
               <h3 className="font-heading font-bold text-sm text-snl-text">5. Performance &amp; SEO Standards</h3>
@@ -127,7 +127,7 @@ export default function ArticleChooseCompanyContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5 space-y-2">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5 space-y-2">
             <div className="flex items-center gap-2 text-snl-accent">
               <CheckCircle2 className="w-5 h-5" />
               <h3 className="font-heading font-bold text-sm text-snl-text">6. Post-Launch Maintenance</h3>
@@ -149,7 +149,7 @@ export default function ArticleChooseCompanyContent() {
         </p>
 
         <div className="space-y-3">
-          <div className="bg-[#0D0F12] border border-amber-500/30 rounded-xl p-4 flex items-start gap-3">
+          <div className="bg-snl-bg-sec border border-amber-500/30 rounded-xl p-4 flex items-start gap-3">
             <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-semibold text-snl-text">Instant Quotes Without Technical Scoping</p>
@@ -159,7 +159,7 @@ export default function ArticleChooseCompanyContent() {
             </div>
           </div>
 
-          <div className="bg-[#0D0F12] border border-amber-500/30 rounded-xl p-4 flex items-start gap-3">
+          <div className="bg-snl-bg-sec border border-amber-500/30 rounded-xl p-4 flex items-start gap-3">
             <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-semibold text-snl-text">No Figma or Prototype Phase</p>
@@ -169,7 +169,7 @@ export default function ArticleChooseCompanyContent() {
             </div>
           </div>
 
-          <div className="bg-[#0D0F12] border border-amber-500/30 rounded-xl p-4 flex items-start gap-3">
+          <div className="bg-snl-bg-sec border border-amber-500/30 rounded-xl p-4 flex items-start gap-3">
             <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-semibold text-snl-text">Unrealistically Low Bids</p>
@@ -191,7 +191,7 @@ export default function ArticleChooseCompanyContent() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5 space-y-3">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5 space-y-3">
             <span className="text-xs font-mono text-snl-accent uppercase tracking-wider">
               Fixed-Price Milestone Model
             </span>
@@ -203,7 +203,7 @@ export default function ArticleChooseCompanyContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5 space-y-3">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5 space-y-3">
             <span className="text-xs font-mono text-emerald-400 uppercase tracking-wider">
               Monthly Dedicated Retainer
             </span>
@@ -223,7 +223,7 @@ export default function ArticleChooseCompanyContent() {
           5 Essential Questions to Ask Before Signing
         </h2>
         <div className="space-y-3.5">
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <p className="text-sm font-semibold text-snl-accent">
               1. &ldquo;Can you walk me through your CI/CD and deployment pipeline?&rdquo;
             </p>
@@ -232,7 +232,7 @@ export default function ArticleChooseCompanyContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <p className="text-sm font-semibold text-snl-accent">
               2. &ldquo;How do you handle Kenyan payment gateway edge cases?&rdquo;
             </p>
@@ -241,7 +241,7 @@ export default function ArticleChooseCompanyContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <p className="text-sm font-semibold text-snl-accent">
               3. &ldquo;Who will be my primary point of contact during the build?&rdquo;
             </p>
@@ -250,7 +250,7 @@ export default function ArticleChooseCompanyContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <p className="text-sm font-semibold text-snl-accent">
               4. &ldquo;What warranty and bug-fixing period is included post-launch?&rdquo;
             </p>
@@ -259,7 +259,7 @@ export default function ArticleChooseCompanyContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <p className="text-sm font-semibold text-snl-accent">
               5. &ldquo;Can I speak to a past client whose product is currently live?&rdquo;
             </p>
@@ -279,19 +279,19 @@ export default function ArticleChooseCompanyContent() {
           At ShelNova Labs, we combine high-conviction product design with rigorous, type-safe full-stack engineering:
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <h3 className="font-heading font-bold text-snl-text text-sm">🛡️ 100% IP &amp; Code Handover</h3>
             <p className="text-xs text-snl-muted mt-1">You own every line of code, repository, and asset from day one.</p>
           </div>
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <h3 className="font-heading font-bold text-snl-text text-sm">⚡ Sub-Second Speed Standards</h3>
             <p className="text-xs text-snl-muted mt-1">Next.js 16 and Flutter architectures engineered for maximum performance.</p>
           </div>
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <h3 className="font-heading font-bold text-snl-text text-sm">🚀 Proven Live Products</h3>
             <p className="text-xs text-snl-muted mt-1">From BibleWise and Sancta to Kadi Classic and PupGrid.</p>
           </div>
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <h3 className="font-heading font-bold text-snl-text text-sm">🤝 Transparent Phased Sprints</h3>
             <p className="text-xs text-snl-muted mt-1">No guesswork or hidden fees. Working software delivered every 2 weeks.</p>
           </div>
@@ -300,11 +300,11 @@ export default function ArticleChooseCompanyContent() {
         <div className="pt-2">
           <p className="text-sm text-snl-muted">
             Ready to discuss your next digital product? Explore our{" "}
-            <Link href="/services/product-engineering" className="text-snl-accent font-semibold underline hover:text-white">
+            <Link href="/services/product-engineering" className="text-snl-accent font-semibold underline hover:text-snl-accent-hover">
               Product Engineering Services
             </Link>{" "}
             or learn more{" "}
-            <Link href="/about" className="text-snl-accent font-semibold underline hover:text-white">
+            <Link href="/about" className="text-snl-accent font-semibold underline hover:text-snl-accent-hover">
               About Our Studio
             </Link>
             .

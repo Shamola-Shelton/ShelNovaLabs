@@ -129,49 +129,22 @@ export default function ContactCTA({ isOpen: externalIsOpen, onClose: externalOn
   return (
     <>
       {/* Footer CTA Banner */}
-      <section id="contact" className="snl-contact-cta py-28 px-6 md:px-10 bg-[#08090B] relative overflow-hidden border-t border-snl-border scroll-mt-20">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-snl-accent/10 rounded-full blur-[140px] pointer-events-none" />
-
-        <div className="max-w-4xl mx-auto text-center relative z-10 space-y-8">
-          <span className="text-xs font-mono tracking-widest text-snl-accent uppercase block">
-            05 / GET IN TOUCH
-          </span>
-
-          <h2 className="font-heading text-4xl sm:text-6xl font-bold text-snl-text tracking-tight">
-            Have an idea worth building?
-          </h2>
-
-          <p className="text-snl-muted text-base sm:text-xl max-w-xl mx-auto leading-relaxed">
-            Tell us about your project and let&apos;s turn your vision into a powerful digital product.
-          </p>
-
-          <div>
-            <button
-              onClick={handleOpen}
-              className="px-9 py-4 bg-snl-accent hover:bg-snl-accent-hover text-white rounded-full font-semibold text-sm tracking-wide uppercase shadow-2xl shadow-snl-accent/30 hover:scale-[1.02] transition-all inline-flex items-center gap-2"
-            >
-              <span>Start a Conversation</span>
-              <ArrowRight className="w-4 h-4" />
+      <section id="contact" className="px-5 pb-20 pt-6 scroll-mt-24">
+        <div className="snl-cta" style={{ maxWidth: 1180, marginInline: "auto" }}>
+          <h2>Have an idea worth building?</h2>
+          <p>Tell us what you&apos;re working on. We&apos;ll help you turn it into a product people actually use.</p>
+          <div className="flex flex-wrap gap-3 mt-8">
+            <button type="button" onClick={handleOpen} className="snl-btn snl-btn--light">
+              Start a conversation <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
-          </div>
-
-          {/* Direct contact info */}
-          <div className="pt-8 flex flex-wrap justify-center items-center gap-6 sm:gap-10 text-xs font-mono text-snl-subtle">
-            <a
-              href="mailto:hello@shelnovalabs.com"
-              className="flex items-center gap-2 hover:text-snl-text transition-colors"
-            >
-              <Mail className="w-4 h-4 text-snl-accent" />
-              <span>hello@shelnovalabs.com</span>
+            <a href="https://wa.me/254707605641" target="_blank" rel="noopener noreferrer" className="snl-btn snl-btn--glass">
+              Chat on WhatsApp
             </a>
-            <div className="flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-snl-accent" />
-              <span>Nairobi, Kenya</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Globe className="w-4 h-4 text-snl-accent" />
-              <span>Remote-Friendly Studio</span>
-            </div>
+          </div>
+          <div className="snl-cta__meta">
+            <a href="mailto:hello@shelnovalabs.com" className="inline-flex items-center gap-2"><Mail className="w-4 h-4" aria-hidden="true" /> hello@shelnovalabs.com</a>
+            <span className="inline-flex items-center gap-2"><MapPin className="w-4 h-4" aria-hidden="true" /> Nairobi, Kenya</span>
+            <span className="inline-flex items-center gap-2"><Globe className="w-4 h-4" aria-hidden="true" /> Working with teams worldwide</span>
           </div>
         </div>
       </section>
@@ -179,7 +152,7 @@ export default function ContactCTA({ isOpen: externalIsOpen, onClose: externalOn
       {/* Interactive Contact Form Modal */}
       {isModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-snl-ink/60 backdrop-blur-md animate-in fade-in duration-200"
           onClick={handleClose}
         >
           <div
@@ -187,7 +160,7 @@ export default function ContactCTA({ isOpen: externalIsOpen, onClose: externalOn
             role="dialog"
             aria-modal="true"
             aria-labelledby={dialogTitleId}
-            className="relative w-full max-w-lg bg-[#0D0F12] border border-snl-border rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6"
+            className="relative w-full max-w-lg bg-snl-bg-sec border border-snl-border rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-snl-border pb-4">
@@ -258,7 +231,7 @@ export default function ContactCTA({ isOpen: externalIsOpen, onClose: externalOn
                     placeholder="Jane Doe"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full bg-[#08090B] border border-snl-border rounded-xl px-4 py-3 text-sm text-snl-text placeholder-snl-subtle focus:outline-none focus:border-snl-accent focus:ring-2 focus:ring-snl-accent/30"
+                    className="w-full bg-snl-bg border border-snl-border rounded-xl px-4 py-3 text-sm text-snl-text placeholder-snl-subtle focus:outline-none focus:border-snl-accent focus:ring-2 focus:ring-snl-accent/30"
                   />
                 </div>
 
@@ -273,7 +246,7 @@ export default function ContactCTA({ isOpen: externalIsOpen, onClose: externalOn
                     placeholder="jane@company.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full bg-[#08090B] border border-snl-border rounded-xl px-4 py-3 text-sm text-snl-text placeholder-snl-subtle focus:outline-none focus:border-snl-accent focus:ring-2 focus:ring-snl-accent/30"
+                    className="w-full bg-snl-bg border border-snl-border rounded-xl px-4 py-3 text-sm text-snl-text placeholder-snl-subtle focus:outline-none focus:border-snl-accent focus:ring-2 focus:ring-snl-accent/30"
                   />
                 </div>
 
@@ -285,7 +258,7 @@ export default function ContactCTA({ isOpen: externalIsOpen, onClose: externalOn
                     id="contact-project"
                     value={projectType}
                     onChange={(e) => setProjectType(e.target.value)}
-                    className="w-full bg-[#08090B] border border-snl-border rounded-xl px-4 py-3 text-sm text-snl-text focus:outline-none focus:border-snl-accent focus:ring-2 focus:ring-snl-accent/30"
+                    className="w-full bg-snl-bg border border-snl-border rounded-xl px-4 py-3 text-sm text-snl-text focus:outline-none focus:border-snl-accent focus:ring-2 focus:ring-snl-accent/30"
                   >
                     <option>Web Application / SaaS</option>
                     <option>Mobile Application (iOS/Android)</option>
@@ -306,7 +279,7 @@ export default function ContactCTA({ isOpen: externalIsOpen, onClose: externalOn
                     placeholder="Tell us about what you want to build, timelines, and goals..."
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="w-full bg-[#08090B] border border-snl-border rounded-xl px-4 py-3 text-sm text-snl-text placeholder-snl-subtle focus:outline-none focus:border-snl-accent focus:ring-2 focus:ring-snl-accent/30 resize-none"
+                    className="w-full bg-snl-bg border border-snl-border rounded-xl px-4 py-3 text-sm text-snl-text placeholder-snl-subtle focus:outline-none focus:border-snl-accent focus:ring-2 focus:ring-snl-accent/30 resize-none"
                   />
                 </div>
 

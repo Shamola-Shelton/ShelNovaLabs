@@ -147,7 +147,7 @@ export default async function InsightArticlePage({
   };
 
   return (
-    <div className="min-h-screen bg-[#08090B] text-[#F5F5F2] selection:bg-[#635BFF]/30 selection:text-[#F5F5F2]">
+    <div className="min-h-screen bg-snl-bg text-snl-text selection:bg-snl-accent/15 selection:text-snl-text">
       <JsonLd data={breadcrumbJsonLd} />
       <JsonLd data={articleJsonLd} />
       <JsonLd data={faqJsonLd} />
@@ -219,10 +219,10 @@ export default async function InsightArticlePage({
           {/* Grid Layout: TOC & Article Content */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-12">
             {/* Main Content Area */}
-            <article className="lg:col-span-8 space-y-14 text-[#D1D5DB] leading-relaxed">
+            <article className="lg:col-span-8 space-y-14 text-snl-muted leading-relaxed">
               
               {/* Mobile Table of Contents */}
-              <div className="lg:hidden bg-[#0D0F12] border border-snl-border rounded-xl p-5">
+              <div className="lg:hidden bg-snl-bg-sec border border-snl-border rounded-xl p-5">
                 <p className="font-mono text-xs uppercase font-bold text-snl-text tracking-wider mb-3">
                   Table of Contents
                 </p>
@@ -270,7 +270,7 @@ export default async function InsightArticlePage({
                   {article.faqs.map((faq) => (
                     <details
                       key={faq.question}
-                      className="group bg-[#0D0F12] border border-snl-border rounded-xl p-5"
+                      className="group bg-snl-bg-sec border border-snl-border rounded-xl p-5"
                     >
                       <summary className="font-heading font-bold text-snl-text cursor-pointer list-none flex items-center justify-between gap-4 text-sm sm:text-base">
                         <span>{faq.question}</span>
@@ -287,7 +287,7 @@ export default async function InsightArticlePage({
               </section>
 
               {/* Author Bio Footer Box */}
-              <div className="bg-[#0D0F12] border border-snl-border rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+              <div className="bg-snl-bg-sec border border-snl-border rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-6">
                 <div className="w-16 h-16 rounded-full bg-snl-accent/20 border-2 border-snl-accent text-snl-accent flex items-center justify-center font-heading font-bold text-xl shrink-0">
                   {article.author.initials}
                 </div>
@@ -329,7 +329,7 @@ export default async function InsightArticlePage({
               </div>
 
               {/* In-Article Conversion CTA */}
-              <section className="bg-gradient-to-br from-[#111318] via-[#0D0F12] to-[#08090B] border border-snl-border hover:border-snl-accent/50 rounded-2xl p-8 sm:p-10 text-center space-y-5 transition-all">
+              <section className="bg-gradient-to-br from-snl-bg-sec via-snl-bg-sec to-snl-bg border border-snl-border hover:border-snl-accent/50 rounded-2xl p-8 sm:p-10 text-center space-y-5 transition-all">
                 <span className="text-xs font-mono text-snl-accent font-semibold tracking-wider uppercase">
                   START A PROJECT WITH SHELNOVA LABS
                 </span>
@@ -356,7 +356,7 @@ export default async function InsightArticlePage({
             <aside className="hidden lg:block lg:col-span-4 space-y-8">
               <div className="sticky top-28 space-y-8">
                 {/* Table of Contents */}
-                <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-6">
+                <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-6">
                   <h4 className="font-mono text-xs font-bold text-snl-text uppercase tracking-wider mb-4">
                     Table of Contents
                   </h4>
@@ -378,7 +378,7 @@ export default async function InsightArticlePage({
 
                 {/* Related Services Box */}
                 {relatedServices.length > 0 && (
-                  <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-6 space-y-3">
+                  <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-6 space-y-3">
                     <h4 className="font-mono text-xs font-bold text-snl-text uppercase tracking-wider">
                       Related Services
                     </h4>
@@ -387,7 +387,7 @@ export default async function InsightArticlePage({
                         <Link
                           key={service.slug}
                           href={`/services/${service.slug}`}
-                          className="group block p-2.5 rounded-lg bg-[#111318] border border-snl-border/60 hover:border-snl-accent/40 transition-colors"
+                          className="group block p-2.5 rounded-lg bg-snl-card border border-snl-border/60 hover:border-snl-accent/40 transition-colors"
                         >
                           <p className="text-xs font-semibold text-snl-text group-hover:text-snl-accent transition-colors">
                             {service.title}
@@ -403,7 +403,7 @@ export default async function InsightArticlePage({
 
                 {/* Related Work Box */}
                 {relatedProjects.length > 0 && (
-                  <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-6 space-y-3">
+                  <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-6 space-y-3">
                     <h4 className="font-mono text-xs font-bold text-snl-text uppercase tracking-wider">
                       Featured Work
                     </h4>
@@ -412,7 +412,7 @@ export default async function InsightArticlePage({
                         <Link
                           key={proj.id}
                           href={`/projects/${proj.id}`}
-                          className="group block p-2.5 rounded-lg bg-[#111318] border border-snl-border/60 hover:border-snl-accent/40 transition-colors"
+                          className="group block p-2.5 rounded-lg bg-snl-card border border-snl-border/60 hover:border-snl-accent/40 transition-colors"
                         >
                           <p className="text-xs font-semibold text-snl-text group-hover:text-snl-accent transition-colors">
                             {proj.name}

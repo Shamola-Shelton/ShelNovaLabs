@@ -99,7 +99,7 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
           placeholder="Jane Doe"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full bg-[#08090B] border border-snl-border rounded-xl px-4 py-3 text-sm text-snl-text placeholder-snl-subtle focus:outline-none focus:border-snl-accent focus:ring-2 focus:ring-snl-accent/30"
+          className="w-full bg-snl-bg border border-snl-border rounded-xl px-4 py-3 text-sm text-snl-text placeholder-snl-subtle focus:outline-none focus:border-snl-accent focus:ring-2 focus:ring-snl-accent/30"
         />
       </div>
 
@@ -114,7 +114,7 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
           placeholder="jane@company.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full bg-[#08090B] border border-snl-border rounded-xl px-4 py-3 text-sm text-snl-text placeholder-snl-subtle focus:outline-none focus:border-snl-accent focus:ring-2 focus:ring-snl-accent/30"
+          className="w-full bg-snl-bg border border-snl-border rounded-xl px-4 py-3 text-sm text-snl-text placeholder-snl-subtle focus:outline-none focus:border-snl-accent focus:ring-2 focus:ring-snl-accent/30"
         />
       </div>
 
@@ -126,7 +126,7 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
           id="contact-project"
           value={projectType}
           onChange={(e) => setProjectType(e.target.value)}
-          className="w-full bg-[#08090B] border border-snl-border rounded-xl px-4 py-3 text-sm text-snl-text focus:outline-none focus:border-snl-accent focus:ring-2 focus:ring-snl-accent/30"
+          className="w-full bg-snl-bg border border-snl-border rounded-xl px-4 py-3 text-sm text-snl-text focus:outline-none focus:border-snl-accent focus:ring-2 focus:ring-snl-accent/30"
         >
           <option>Web Application / SaaS</option>
           <option>Mobile Application (iOS/Android)</option>
@@ -147,7 +147,7 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
           placeholder="Tell us about what you want to build, timelines, and goals..."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="w-full bg-[#08090B] border border-snl-border rounded-xl px-4 py-3 text-sm text-snl-text placeholder-snl-subtle focus:outline-none focus:border-snl-accent focus:ring-2 focus:ring-snl-accent/30 resize-none"
+          className="w-full bg-snl-bg border border-snl-border rounded-xl px-4 py-3 text-sm text-snl-text placeholder-snl-subtle focus:outline-none focus:border-snl-accent focus:ring-2 focus:ring-snl-accent/30 resize-none"
         />
       </div>
 

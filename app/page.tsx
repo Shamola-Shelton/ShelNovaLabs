@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle } from "lucide-react";
+import {
+  ArrowRight, ArrowUpRight, Compass, Cpu, Globe, Hammer, Layers, Layout, Mail,
+  MessageCircle, PenTool, Rocket, ShieldCheck, Smartphone,
+} from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import Catalog from "@/components/home/Catalog";
 import { projectsData, servicesData } from "@/data/projectsData";
-import s from "./home.module.css";
+import { insightsArticles } from "@/data/insightsData";
+import { currentFocus } from "@/data/homeContent";
+import s from "./studio.module.css";
 
 const title = "ShelNova Labs | Apps, Games & Web Products from Nairobi, Kenya";
 const description =
@@ -18,109 +25,321 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-const featured = ["pupgrid", "kadi-party", "biblewise", "wordnova"].flatMap((id) => projectsData.filter((p) => p.id === id));
-const appsAndGames = projectsData.filter((p) => p.status !== "dev" && (p.category === "game" || p.platforms.includes("Android") || p.platforms.includes("iOS")));
+/* Every number on this page is counted from data/projectsData.ts, so it stays true. */
+const live = projectsData.filter((p) => p.status === "live");
+const onPlay = live.filter((p) => p.storeLinks?.playStore);
+const inProgress = projectsData.filter((p) => p.status !== "live");
+const byId = (id: string) => projectsData.find((p) => p.id === id)!;
+const heroPhones = [byId("pupgrid"), byId("kadi-party"), byId("wordnova")];
+const featured = ["kadi-party", "pupgrid", "biblewise", "wordnova"].map(byId);
+const proofThumbs = projectsData.filter((p) => p.imageSrc && p.status === "live").slice(0, 5);
+const latestWriting = [...insightsArticles].sort((a, b) => b.publishedDate.localeCompare(a.publishedDate)).slice(0, 3);
 
-function statusText(status: string) {
-  return status === "dev" ? "In progress" : status === "beta" ? "Coming soon" : "Live";
-}
+const serviceIcons: Record<string, typeof Layers> = { Layers, Globe, Smartphone, Cpu, Layout, ShieldCheck };
 
-function Heading({ children, number }: { children: React.ReactNode; number: string }) {
-  return <div className={s.heading}><h2>{children}</h2><span>{number}</span></div>;
+const stack = [
+  "flutter", "dart", "nextjs", "react", "typescript", "kotlin", "firebase", "supabase",
+  "nodejs", "python", "postgresql", "googlecloud", "vercel", "figma", "docker", "tailwindcss",
+];
+
+const steps = [
+  { icon: Compass, title: "Discover", text: "We start with the people who will use it: their goals, your constraints and what success looks like." },
+  { icon: PenTool, title: "Design", text: "Flows and interfaces in Figma, shaped early with real feedback so we build the right thing." },
+  { icon: Hammer, title: "Build", text: "Production code in Flutter, Next.js and TypeScript, delivered in small milestones you can see and use." },
+  { icon: Rocket, title: "Launch & grow", text: "Store listings, analytics and steady improvements after launch, the same way we run our own apps." },
+];
+
+const faqs = [
+  {
+    q: "What does ShelNova Labs do?",
+    a: "We are an independent product studio in Nairobi, Kenya. We design, build and publish our own apps and games, and we build websites, web applications, mobile apps and AI tools for businesses and organizations.",
+  },
+  {
+    q: "Do you build products for clients, or only your own?",
+    a: "Both. Our own products on Google Play are how we prove our craft. The same team, process and standards go into the work we do for clients.",
+  },
+  {
+    q: "Do you work with clients outside Kenya?",
+    a: "Yes. We are based in Nairobi and work remotely with teams in Kenya and around the world.",
+  },
+  {
+    q: "How much does a website or app cost?",
+    a: "It depends on scope, platforms and integrations. We wrote detailed guides on website and mobile app costs in Kenya, and we are happy to give you a tailored estimate once we understand your project.",
+    links: [
+      { label: "Website costs", href: "/insights/website-development-cost-kenya" },
+      { label: "Mobile app costs", href: "/insights/mobile-app-development-cost-kenya" },
+    ],
+  },
+  {
+    q: "Which technologies do you use?",
+    a: "Mostly Flutter and Kotlin for mobile; Next.js, React and TypeScript for the web; Firebase, Supabase and PostgreSQL for data; and modern LLM tooling for AI features.",
+  },
+  {
+    q: "How do we get started?",
+    a: "Send us a message through the contact page, email hello@shelnovalabs.com, or chat with us on WhatsApp. Tell us what you are building and we will take it from there.",
+  },
+];
+
+function SectionHead({ eyebrow, title, children, action }: { eyebrow: string; title: React.ReactNode; children?: React.ReactNode; action?: React.ReactNode }) {
+  return (
+    <div className={s.head}>
+      <div>
+        <span className={s.eyebrow}>✦ {eyebrow}</span>
+        <h2>{title}</h2>
+        {children && <p>{children}</p>}
+      </div>
+      {action}
+    </div>
+  );
 }
 
 export default function Home() {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+
   return (
     <div className={s.page}>
+      <JsonLd data={faqJsonLd} />
       <Navbar />
-      <main id="main" className={s.main}>
-        <section className={s.intro} aria-labelledby="studio-name">
-          <div className={s.eyebrow}><span /> PRODUCT STUDIO · NAIROBI, KENYA</div>
-          <div className={s.profile}>
-            <div className={s.avatar}><Image src="/images/logo.png" alt="ShelNova Labs logo" width={64} height={56} priority /></div>
-            <div>
-              <h1 id="studio-name">ShelNova Labs<span className={s.accent}>.</span></h1>
-              <p className={s.role}>Mobile apps <span>/</span> Games <span>/</span> Web & AI products</p>
-              <div className={s.location}><MapPin size={13} /> Nairobi, Kenya <span>·</span> Shipping to Google Play & the web</div>
-            </div>
-          </div>
-          <div className={s.bio}>
-            <p>We design and build <strong>apps, games and web products</strong> that people use every day.</p>
-            <p>Our own products include a Catholic prayer app, an AI Bible coach, a digital Kenyan card game, a puppy-themed logic puzzle and a cosmic word game.</p>
-            <p>We also build websites, web apps and mobile apps for businesses and organizations.</p>
-          </div>
-          <div className={s.actions}>
-            <Link className={s.primary} href="/contact"><Mail size={15} /> Start a project</Link>
-            <a className={s.secondary} href="#work">See our work <ArrowRight size={15} /></a>
-          </div>
-        </section>
-
-        <section id="work" className={s.section}>
-          <Heading number="01">/featured-work</Heading>
-          <p className={s.note}>Products we designed, built and shipped.</p>
-          <div className={s.projects}>{featured.map((p) => <article className={s.project} key={p.id}>
-            <Link className={s.projectImage} href={`/projects/${p.id}`} aria-label={`Explore ${p.name}`}>
-              {p.imageSrc
-                ? <Image src={p.imageSrc} alt={`${p.name} product preview`} fill sizes="(max-width:600px) 90vw, 360px" />
-                : <span className={s.projectFallback} style={{ color: p.accentColor }} aria-hidden="true">{p.name.charAt(0)}</span>}
-              <span><ArrowUpRight size={18} /></span>
+      <main id="main">
+        {/* ── Hero ───────────────────────────────────────────── */}
+        <section className={s.hero} aria-labelledby="hero-title">
+          <div className={s.heroCopy}>
+            <Link href={currentFocus.href} className={s.announce}>
+              <span className={s.pulse} aria-hidden="true" />
+              Now building <strong>{currentFocus.title}</strong>
+              <ArrowRight size={14} aria-hidden="true" />
             </Link>
-            <div className={s.projectBody}>
-              <div className={s.projectTitle}><h3><Link href={`/projects/${p.id}`}>{p.name}</Link></h3><span>{statusText(p.status)}</span></div>
-              <p>{p.tagline}</p>
-              <div className={s.tags}>{p.tags.slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}</div>
+
+            <h1 id="hero-title">
+              Apps, games &amp; AI products, <span className={s.mark}>made in Nairobi.</span>
+            </h1>
+
+            <p className={s.lede}>
+              ShelNova Labs is an independent product studio. We ship our own apps and games to Google Play,
+              and build websites, web apps and mobile apps for teams who want the same care.
+            </p>
+
+            <div className={s.ctas}>
+              <Link href="/contact" className="snl-btn snl-btn--ink">
+                <Mail size={16} aria-hidden="true" /> Start a project
+              </Link>
+              <a href="#products" className="snl-btn snl-btn--line">
+                Explore our products <ArrowRight size={16} aria-hidden="true" />
+              </a>
             </div>
-          </article>)}</div>
-          <Link className={s.more} href="/projects">All projects <ArrowRight size={15} /></Link>
+
+            <div className={s.proof}>
+              <div className={s.stackThumbs} aria-hidden="true">
+                {proofThumbs.map((p) => (
+                  <span key={p.id}><Image src={p.imageSrc!} alt="" width={36} height={36} /></span>
+                ))}
+              </div>
+              <p>
+                <strong>{live.length} products shipped</strong>, {onPlay.length} live on Google Play
+                <br /><span>Designed, built and run by us · since 2023</span>
+              </p>
+            </div>
+          </div>
+
+          <div className={s.heroArt} aria-hidden="true">
+            <div className={s.orbit} />
+            <div className={`${s.orbit} ${s.orbitTwo}`} />
+            {heroPhones.map((p, i) => (
+              <div key={p.id} className={`${s.phone} ${s[`phone${i}`]}`}>
+                <Image src={p.imageSrc!} alt="" fill sizes="(max-width: 900px) 40vw, 240px" priority={i === 1} />
+              </div>
+            ))}
+            <div className={`${s.float} ${s.floatA}`}>
+              <span className={s.floatIcon}>▶</span>
+              <div><strong>Live on Google Play</strong><small>{onPlay.length} apps &amp; games</small></div>
+            </div>
+            <div className={`${s.float} ${s.floatB}`}>
+              <span className={s.floatStar}>✦</span>
+              <div><strong>Kadi Classic</strong><small>Kenya&apos;s card game, online</small></div>
+            </div>
+          </div>
         </section>
 
-        <section id="apps" className={s.section}>
-          <Heading number="02">/apps-and-games</Heading>
-          <p className={s.note}>Everything we publish on the app stores, with links to each app&apos;s policies.</p>
-          <div className={s.capabilities}>{appsAndGames.map((p, i) => <div key={p.id}>
-            <span>{String(i + 1).padStart(2, "0")}</span>
+        {/* ── Tech marquee ─────────────────────────────────────── */}
+        <section className={s.marquee} aria-label="Technologies we build with">
+          <p>Built with a modern, battle-tested stack</p>
+          <div className={s.marqueeTrack}>
+            {[0, 1].map((copy) => (
+              <ul key={copy} aria-hidden={copy === 1}>
+                {stack.map((name) => (
+                  <li key={name}>
+                    <Image src={`/images/skills/${name}.svg`} alt={copy === 0 ? name : ""} width={28} height={28} />
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </section>
+
+        {/* ── Featured work ───────────────────────────────────── */}
+        <section className={s.section} id="work">
+          <SectionHead
+            eyebrow="Selected work"
+            title={<>Products we designed, built <span>and shipped.</span></>}
+            action={<Link href="/projects" className="snl-btn snl-btn--line snl-btn--sm">All case studies <ArrowRight size={15} aria-hidden="true" /></Link>}
+          />
+          <div className={s.bento}>
+            {featured.map((p, i) => (
+              <Link key={p.id} href={`/projects/${p.id}`} className={`${s.card} ${i === 0 || i === 3 ? s.cardWide : ""}`} style={{ ["--tint" as string]: p.accentColor }}>
+                <div className={s.cardText}>
+                  <div className={s.cardChips}>
+                    <span className={`snl-chip ${p.category === "game" ? "snl-chip--game" : p.category === "ai" ? "snl-chip--ai" : "snl-chip--app"}`}>{p.primaryBadge}</span>
+                    <span className="snl-chip snl-chip--live">● {p.statusLabel}</span>
+                  </div>
+                  <h3>{p.name}</h3>
+                  <p>{p.tagline}</p>
+                  <span className={s.cardLink}>View case study <ArrowUpRight size={15} aria-hidden="true" /></span>
+                </div>
+                <div className={s.cardShot}>
+                  <Image src={p.imageSrc!} alt={`${p.name} app screen`} fill sizes="(max-width: 900px) 70vw, 300px" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* ── Catalog ─────────────────────────────────────────── */}
+        <section className={s.section} id="products">
+          <SectionHead
+            eyebrow="The catalog"
+            title={<>Everything we&apos;ve made, <span>in one place.</span></>}
+            action={<Link href="/privacy" className="snl-btn snl-btn--line snl-btn--sm">App policies <ArrowRight size={15} aria-hidden="true" /></Link>}
+          >
+            {live.length} live, {inProgress.length} in progress. Store links and policies for every app are right here.
+          </SectionHead>
+          <Catalog projects={projectsData} />
+        </section>
+
+        {/* ── Services ────────────────────────────────────────── */}
+        <section className={`${s.section} ${s.band}`} id="services">
+          <SectionHead
+            eyebrow="What we build for you"
+            title={<>The team behind our apps, <span>available for yours.</span></>}
+            action={<Link href="/services" className="snl-btn snl-btn--line snl-btn--sm">All services <ArrowRight size={15} aria-hidden="true" /></Link>}
+          />
+          <div className={s.services}>
+            {servicesData.map((svc) => {
+              const Icon = serviceIcons[svc.icon] ?? Layers;
+              return (
+                <Link key={svc.slug} href={`/services/${svc.slug}`} className={s.service}>
+                  <span className={s.serviceIcon}><Icon size={20} aria-hidden="true" /></span>
+                  <h3>{svc.title}</h3>
+                  <p>{svc.description}</p>
+                  <span className={s.cardLink}>Learn more <ArrowRight size={15} aria-hidden="true" /></span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ── Process ─────────────────────────────────────────── */}
+        <section className={s.section}>
+          <SectionHead eyebrow="How we work" title={<>From first idea <span>to the app store.</span></>} />
+          <ol className={s.steps}>
+            {steps.map((step, i) => (
+              <li key={step.title}>
+                <span className={s.stepNum}>0{i + 1}</span>
+                <step.icon size={22} aria-hidden="true" />
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* ── Founder ─────────────────────────────────────────── */}
+        <section className={s.section}>
+          <div className={s.founder}>
+            <div className={s.founderPhoto}>
+              <Image src="/images/shelton-sketch.jpg" alt="Sketch portrait of Shelton Shamola" fill sizes="(max-width: 900px) 60vw, 320px" />
+            </div>
             <div>
-              <h3><Link href={`/projects/${p.id}`}>{p.name}</Link> <small className={s.badge}>{p.category === "game" ? "Game" : "App"} · {statusText(p.status)}</small></h3>
-              <p>{p.tagline}</p>
-              <div className={s.appLinks}>
-                {p.storeLinks?.playStore && <a href={p.storeLinks.playStore} target="_blank" rel="noopener noreferrer">Google Play ↗</a>}
-                {p.legalLinks?.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
+              <span className={s.eyebrow}>✦ The person behind the studio</span>
+              <blockquote>
+                &ldquo;I turn ideas into web, mobile, and AI products that help people learn, connect, and get things done.&rdquo;
+              </blockquote>
+              <p className={s.founderName}><strong>Shelton Shamola</strong> · Founder, ShelNova Labs</p>
+              <p className={s.founderBio}>
+                ShelNova Labs started in Nairobi to turn ideas into useful products, from a familiar Kenyan card game
+                to tools for studying Scripture. Shelton still leads every build, close to the code and the details.
+              </p>
+              <div className={s.ctas}>
+                <Link href="/shamolah" className="snl-btn snl-btn--line">Meet Shelton <ArrowUpRight size={15} aria-hidden="true" /></Link>
+                <Link href="/about" className="snl-btn snl-btn--line">About the studio</Link>
               </div>
             </div>
-            <ArrowUpRight size={17} />
-          </div>)}</div>
-          <Link className={s.more} href="/privacy">All app policies <ArrowRight size={15} /></Link>
-        </section>
-
-        <section className={s.section}>
-          <Heading number="03">/what-we-build</Heading>
-          <div className={s.capabilities}>{servicesData.slice(0, 4).map((service) => <div key={service.slug}>
-            <span>{service.index}</span>
-            <div><h3><Link href={`/services/${service.slug}`}>{service.title}</Link></h3><p>{service.description}</p></div>
-            <ArrowUpRight size={17} />
-          </div>)}</div>
-          <Link className={s.more} href="/services">All services <ArrowRight size={15} /></Link>
-        </section>
-
-        <section className={s.section}>
-          <Heading number="04">/founder</Heading>
-          <div className={s.studio}>
-            <div className={s.studioLabel}>THE PERSON BEHIND THE STUDIO</div>
-            <h3>Shelton Shamola.<br /><span>Founder, builder, curious human.</span></h3>
-            <p>ShelNova Labs was started by Shelton in Nairobi to turn ideas into useful products — from a familiar Kenyan card game to tools for studying Scripture. Read more about his work, skills and writing.</p>
-            <Link href="/shamolah">Meet Shelton <ArrowUpRight size={15} /></Link>
           </div>
         </section>
 
-        <section id="connect" className={s.contact}>
-          <span className={s.eyebrow}>GOOD THINGS START WITH A CONVERSATION</span>
-          <h2>Have a product in mind? <span className={s.accent}>Let&apos;s build it.</span></h2>
-          <p>Tell us about your idea and we&apos;ll get back to you.</p>
-          <div className={s.contactActions}>
-            <Link className={s.primary} href="/contact"><Mail size={16} /> Start a project <ArrowUpRight size={15} /></Link>
-            <a className={s.secondary} href="https://wa.me/254707605641" target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /> WhatsApp</a>
+        {/* ── Writing ─────────────────────────────────────────── */}
+        <section className={s.section}>
+          <SectionHead
+            eyebrow="Writing"
+            title={<>Straight answers <span>for people building software.</span></>}
+            action={<Link href="/insights" className="snl-btn snl-btn--line snl-btn--sm">All articles <ArrowRight size={15} aria-hidden="true" /></Link>}
+          />
+          <div className={s.posts}>
+            {latestWriting.map((a) => (
+              <Link key={a.slug} href={`/insights/${a.slug}`} className={s.post}>
+                <span className="snl-chip snl-chip--neutral">{a.category}</span>
+                <h3>{a.title}</h3>
+                <p>{a.lead}</p>
+                <small>{a.displayDate} · {a.readTime}</small>
+              </Link>
+            ))}
           </div>
-          <a className={s.email} href="mailto:hello@shelnovalabs.com">hello@shelnovalabs.com</a>
+        </section>
+
+        {/* ── FAQ ─────────────────────────────────────────────── */}
+        <section className={s.section} id="faq">
+          <div className={s.faqWrap}>
+            <SectionHead eyebrow="FAQ" title={<>Questions, <span>answered.</span></>}>
+              Can&apos;t find what you need? <Link href="/contact">Ask us directly</Link>.
+            </SectionHead>
+            <div className={s.faq}>
+              {faqs.map((f) => (
+                <details key={f.q}>
+                  <summary>{f.q}</summary>
+                  <div>
+                    <p>{f.a}</p>
+                    {f.links && (
+                      <p className={s.faqLinks}>
+                        {f.links.map((l) => <Link key={l.href} href={l.href}>{l.label} →</Link>)}
+                      </p>
+                    )}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── CTA ─────────────────────────────────────────────── */}
+        <section className={s.section} aria-labelledby="cta-title">
+          <div className="snl-cta">
+            <h2 id="cta-title">Have an idea? Let&apos;s ship it.</h2>
+            <p>Tell us what you&apos;re building. We&apos;ll bring the same care we put into our own products.</p>
+            <div className={s.ctas}>
+              <Link href="/contact" className="snl-btn snl-btn--light"><Mail size={16} aria-hidden="true" /> Start a project</Link>
+              <a href="https://wa.me/254707605641" target="_blank" rel="noopener noreferrer" className="snl-btn snl-btn--glass">
+                <MessageCircle size={16} aria-hidden="true" /> Chat on WhatsApp
+              </a>
+            </div>
+            <div className="snl-cta__meta">
+              <a href="mailto:hello@shelnovalabs.com">hello@shelnovalabs.com</a>
+              <span>Nairobi, Kenya</span>
+              <span>Working with teams worldwide</span>
+            </div>
+          </div>
         </section>
       </main>
       <Footer />

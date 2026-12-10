@@ -45,7 +45,7 @@ export default function AboutPage() {
   const stack = techStackData.flatMap((category) => category.items).slice(0, 20);
 
   return (
-    <div className="min-h-screen bg-[#08090B] text-[#F5F5F2] selection:bg-[#635BFF]/30 selection:text-[#F5F5F2]">
+    <div className="min-h-screen bg-snl-bg text-snl-text selection:bg-snl-accent/15 selection:text-snl-text">
       <JsonLd data={jsonLd} />
       <Navbar />
       <main id="main" data-snl-page className="pt-28 pb-16 px-6 md:px-10">
@@ -77,7 +77,7 @@ export default function AboutPage() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
               {strengths.map((item) => (
-                <article key={item.number} className="bg-[#0D0F12] border border-snl-border rounded-xl p-5">
+                <article key={item.number} className="bg-snl-bg-sec border border-snl-border rounded-xl p-5">
                   <span className="font-mono text-xs text-snl-accent">{item.number}</span>
                   <h3 className="font-heading text-base font-medium text-snl-text mt-4">{item.title}</h3>
                   <p className="text-xs text-snl-muted leading-relaxed mt-2">{item.text}</p>
@@ -92,7 +92,7 @@ export default function AboutPage() {
               <span className="font-mono text-[10px] text-snl-subtle">TOOLS FOR THE JOB</span>
             </div>
             <div className="flex flex-wrap gap-2 mt-5">
-              {stack.map((item) => <span key={item} className="px-2.5 py-1.5 rounded border border-snl-border bg-[#18181A] text-xs text-snl-muted">{item}</span>)}
+              {stack.map((item) => <span key={item} className="px-2.5 py-1.5 rounded border border-snl-border bg-snl-card text-xs text-snl-muted">{item}</span>)}
             </div>
           </section>
 
@@ -111,7 +111,7 @@ export default function AboutPage() {
             </ol>
           </section>
 
-          <section className="mt-8 border border-dashed border-snl-border bg-[#18181A] p-6 sm:p-8">
+          <section className="mt-8 border border-dashed border-snl-border bg-snl-card p-6 sm:p-8">
             <span className="font-mono text-[10px] tracking-widest text-snl-accent">WHAT I’M BUILDING</span>
             <h2 className="font-heading text-xl sm:text-2xl font-medium text-snl-text mt-3">Useful products, with a little more thought in every detail.</h2>
             <p className="text-sm leading-relaxed text-snl-muted mt-3">That’s the idea behind ShelNova Labs. See the products taking shape, or tell me what you’re working on.</p>

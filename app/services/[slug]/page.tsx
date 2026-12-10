@@ -77,7 +77,7 @@ export default async function ServicePage({
   };
 
   return (
-    <div className="min-h-screen bg-[#08090B] text-[#F5F5F2] selection:bg-[#635BFF]/30 selection:text-[#F5F5F2]">
+    <div className="min-h-screen bg-snl-bg text-snl-text selection:bg-snl-accent/15 selection:text-snl-text">
       <JsonLd data={breadcrumbJsonLd} />
       <JsonLd data={serviceJsonLd} />
       <JsonLd data={faqJsonLd} />
@@ -119,7 +119,7 @@ export default async function ServicePage({
               {service.whatWeBuild.map((item) => (
                 <div
                   key={item.title}
-                  className="bg-[#0D0F12] border border-snl-border rounded-xl p-6"
+                  className="bg-snl-bg-sec border border-snl-border rounded-xl p-6"
                 >
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 text-snl-accent shrink-0 mt-0.5" />
@@ -144,7 +144,7 @@ export default async function ServicePage({
               {workflowSteps.map((step) => (
                 <div
                   key={step.number}
-                  className="flex gap-5 bg-[#0D0F12] border border-snl-border rounded-xl p-5"
+                  className="flex gap-5 bg-snl-bg-sec border border-snl-border rounded-xl p-5"
                 >
                   <span className="font-mono text-snl-accent font-bold text-sm shrink-0">
                     {step.number}
@@ -173,7 +173,7 @@ export default async function ServicePage({
                   <Link
                     key={project.id}
                     href={`/projects/${project.id}`}
-                    className="group bg-[#0D0F12] border border-snl-border hover:border-snl-accent/40 rounded-xl p-6 transition-colors"
+                    className="group bg-snl-bg-sec border border-snl-border hover:border-snl-accent/40 rounded-xl p-6 transition-colors"
                   >
                     <h3 className="font-heading font-bold text-snl-text group-hover:text-snl-accent transition-colors">
                       {project.name}
@@ -200,7 +200,7 @@ export default async function ServicePage({
               {service.faqs.map((faq) => (
                 <details
                   key={faq.question}
-                  className="group bg-[#0D0F12] border border-snl-border rounded-xl p-5"
+                  className="group bg-snl-bg-sec border border-snl-border rounded-xl p-5"
                 >
                   <summary className="font-heading font-bold text-snl-text cursor-pointer list-none flex items-center justify-between gap-4">
                     <span>{faq.question}</span>

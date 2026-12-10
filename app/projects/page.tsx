@@ -39,7 +39,7 @@ export default function ProjectsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#08090B] text-[#F5F5F2] selection:bg-[#635BFF]/30 selection:text-[#F5F5F2]">
+    <div className="min-h-screen bg-snl-bg text-snl-text selection:bg-snl-accent/15 selection:text-snl-text">
       <JsonLd data={jsonLd} />
       <Navbar />
       <main id="main" data-snl-page className="pt-28 pb-16 px-6 md:px-10">
@@ -64,7 +64,7 @@ export default function ProjectsPage() {
               <Link
                 key={project.id}
                 href={`/projects/${project.id}`}
-                className="group bg-[#0D0F12] border border-snl-border hover:border-snl-accent/40 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-0.5"
+                className="group bg-snl-bg-sec border border-snl-border hover:border-snl-accent/40 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-0.5"
               >
                 {project.imageSrc ? (
                   <div className="relative w-full h-48 overflow-hidden border-b border-snl-border">

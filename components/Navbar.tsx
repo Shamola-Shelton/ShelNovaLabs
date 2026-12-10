@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const navItems = [
-  { label: "Home", href: "/" },
   { label: "Work", href: "/projects" },
   { label: "Services", href: "/services" },
   { label: "Writing", href: "/insights" },
@@ -14,7 +15,16 @@ const navItems = [
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -25,21 +35,30 @@ export default function Navbar() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
   return (
-    <header className="snl-inner-nav">
-      <div className="snl-inner-nav__inner">
-        <Link href="/" className="snl-inner-nav__brand" aria-label="ShelNova Labs, home">
+    <header className="snl-nav" data-scrolled={scrolled || menuOpen}>
+      <div className="snl-nav__inner">
+        <Link href="/" className="snl-nav__brand" aria-label="ShelNova Labs, home">
+          <Image src="/images/logo.png" alt="" width={30} height={26} priority />
           <strong>ShelNova Labs</strong>
-          <small>Product studio · Nairobi</small>
         </Link>
 
-        <nav aria-label="Main navigation" className="snl-inner-nav__links">
-          {navItems.map(({ label, href }) => <Link key={label} href={href}>{label}</Link>)}
+        <nav aria-label="Main navigation" className="snl-nav__links">
+          {navItems.map(({ label, href }) => (
+            <Link key={href} href={href} aria-current={isActive(href) ? "page" : undefined}>
+              {label}
+            </Link>
+          ))}
         </nav>
 
-        <Link href="/contact" className="snl-inner-nav__cta">
-          Let&apos;s talk <ArrowUpRight aria-hidden="true" size={14} />
-        </Link>
+        <div className="snl-nav__actions">
+          <Link href="/contact" className="snl-nav__ghost">Contact</Link>
+          <Link href="/contact" className="snl-btn snl-btn--ink snl-btn--sm">
+            Start a project <ArrowUpRight aria-hidden="true" size={15} />
+          </Link>
+        </div>
 
         <button
           type="button"
@@ -47,18 +66,23 @@ export default function Navbar() {
           aria-expanded={menuOpen}
           aria-controls="snl-mobile-menu"
           onClick={() => setMenuOpen((open) => !open)}
-          className="snl-inner-nav__toggle"
+          className="snl-nav__toggle"
         >
-          {menuOpen ? <X size={21} /> : <Menu size={21} />}
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
       {menuOpen && (
-        <nav id="snl-mobile-menu" aria-label="Mobile navigation" className="snl-inner-nav__mobile">
+        <nav id="snl-mobile-menu" aria-label="Mobile navigation" className="snl-nav__mobile">
+          <Link href="/" onClick={() => setMenuOpen(false)}>Home</Link>
           {navItems.map(({ label, href }) => (
-            <Link key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</Link>
+            <Link key={href} href={href} onClick={() => setMenuOpen(false)} aria-current={isActive(href) ? "page" : undefined}>
+              {label}
+            </Link>
           ))}
-          <Link href="/contact" onClick={() => setMenuOpen(false)}>Let&apos;s talk ↗</Link>
+          <Link href="/contact" onClick={() => setMenuOpen(false)} className="snl-btn snl-btn--ink">
+            Start a project <ArrowUpRight aria-hidden="true" size={15} />
+          </Link>
         </nav>
       )}
     </header>

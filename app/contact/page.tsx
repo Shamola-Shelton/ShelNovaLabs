@@ -26,7 +26,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#08090B] text-[#F5F5F2] selection:bg-[#635BFF]/30 selection:text-[#F5F5F2]">
+    <div className="min-h-screen bg-snl-bg text-snl-text selection:bg-snl-accent/15 selection:text-snl-text">
       <JsonLd data={jsonLd} />
       <Navbar />
       <main id="main" data-snl-page className="pt-28 pb-16 px-6 md:px-10">
@@ -99,7 +99,7 @@ export default function ContactPage() {
 
             {/* Right: Form */}
             <div className="lg:col-span-7">
-              <div className="bg-[#0D0F12] border border-snl-border rounded-2xl p-6 sm:p-10">
+              <div className="bg-snl-bg-sec border border-snl-border rounded-2xl p-6 sm:p-10">
                 <h2 className="font-heading text-2xl font-bold text-snl-text">
                   Start a Conversation
                 </h2>

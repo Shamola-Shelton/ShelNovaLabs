@@ -18,7 +18,7 @@ export default function ArticleWebsiteCostContent() {
         <p>
           The reason for this disparity is straightforward: <strong>the word &ldquo;website&rdquo; is used to describe completely different things.</strong> A one-page digital business card is not engineered the same way as an interactive customer portal, a multi-vendor marketplace, or a mission-critical business web application.
         </p>
-        <div className="bg-[#111318] border-l-4 border-snl-accent p-5 rounded-r-xl my-6">
+        <div className="bg-snl-card border-l-4 border-snl-accent p-5 rounded-r-xl my-6">
           <p className="text-sm italic text-snl-text font-medium">
             &ldquo;During our own projects at ShelNova Labs, we have found that one of the biggest mistakes businesses make is treating a web application as if it were simply a static brochure website.&rdquo;
           </p>
@@ -35,7 +35,7 @@ export default function ArticleWebsiteCostContent() {
         </p>
 
         <div className="space-y-4">
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5">
             <h3 className="font-heading font-bold text-snl-text text-base">
               1. Type &amp; Scope of Website
             </h3>
@@ -44,7 +44,7 @@ export default function ArticleWebsiteCostContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5">
             <h3 className="font-heading font-bold text-snl-text text-base">
               2. Design Requirements &amp; Brand Ergonomics
             </h3>
@@ -53,7 +53,7 @@ export default function ArticleWebsiteCostContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5">
             <h3 className="font-heading font-bold text-snl-text text-base">
               3. Interactive Features &amp; Custom Logic
             </h3>
@@ -62,7 +62,7 @@ export default function ArticleWebsiteCostContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5">
             <h3 className="font-heading font-bold text-snl-text text-base">
               4. Backend Architecture &amp; Database Design
             </h3>
@@ -71,7 +71,7 @@ export default function ArticleWebsiteCostContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5">
             <h3 className="font-heading font-bold text-snl-text text-base">
               5. Local &amp; International Integrations
             </h3>
@@ -80,7 +80,7 @@ export default function ArticleWebsiteCostContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5">
             <h3 className="font-heading font-bold text-snl-text text-base">
               6. Hosting Infrastructure &amp; Domain
             </h3>
@@ -89,7 +89,7 @@ export default function ArticleWebsiteCostContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5">
             <h3 className="font-heading font-bold text-snl-text text-base">
               7. Long-Term Maintenance &amp; Security
             </h3>
@@ -112,7 +112,7 @@ export default function ArticleWebsiteCostContent() {
         {/* Pricing Breakdown Cards */}
         <div className="space-y-5">
           {/* Tier 1 */}
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-6 hover:border-snl-accent/40 transition-colors">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-6 hover:border-snl-accent/40 transition-colors">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-snl-border pb-4">
               <div>
                 <span className="text-xs font-mono text-snl-accent font-semibold uppercase">
@@ -151,7 +151,7 @@ export default function ArticleWebsiteCostContent() {
           </div>
 
           {/* Tier 2 */}
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-6 hover:border-snl-accent/40 transition-colors">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-6 hover:border-snl-accent/40 transition-colors">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-snl-border pb-4">
               <div>
                 <span className="text-xs font-mono text-snl-accent font-semibold uppercase">
@@ -190,7 +190,7 @@ export default function ArticleWebsiteCostContent() {
           </div>
 
           {/* Tier 3 */}
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-6 hover:border-snl-accent/40 transition-colors">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-6 hover:border-snl-accent/40 transition-colors">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-snl-border pb-4">
               <div>
                 <span className="text-xs font-mono text-snl-accent font-semibold uppercase">
@@ -229,7 +229,7 @@ export default function ArticleWebsiteCostContent() {
           </div>
 
           {/* Tier 4 */}
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-6 hover:border-snl-accent/40 transition-colors">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-6 hover:border-snl-accent/40 transition-colors">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-snl-border pb-4">
               <div>
                 <span className="text-xs font-mono text-snl-accent font-semibold uppercase">
@@ -274,14 +274,14 @@ export default function ArticleWebsiteCostContent() {
             Looking for a custom web platform or high-performance corporate site? Explore our{" "}
             <Link
               href="/services/web-applications"
-              className="text-snl-accent font-semibold underline hover:text-white"
+              className="text-snl-accent font-semibold underline hover:text-snl-accent-hover"
             >
               Web Application Development Services
             </Link>{" "}
             or our full-lifecycle{" "}
             <Link
               href="/services/product-engineering"
-              className="text-snl-accent font-semibold underline hover:text-white"
+              className="text-snl-accent font-semibold underline hover:text-snl-accent-hover"
             >
               Product Engineering Services
             </Link>
@@ -300,7 +300,7 @@ export default function ArticleWebsiteCostContent() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5 space-y-3">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5 space-y-3">
             <span className="text-xs font-mono text-snl-subtle uppercase tracking-wider">
               Standard Website
             </span>
@@ -317,7 +317,7 @@ export default function ArticleWebsiteCostContent() {
             </div>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-accent/40 rounded-xl p-5 space-y-3">
+          <div className="bg-snl-bg-sec border border-snl-accent/40 rounded-xl p-5 space-y-3">
             <span className="text-xs font-mono text-snl-accent uppercase tracking-wider">
               Web Application
             </span>
@@ -339,14 +339,14 @@ export default function ArticleWebsiteCostContent() {
           For example, when we engineered{" "}
           <Link
             href="/projects/biblewise"
-            className="text-snl-accent font-semibold underline hover:text-white"
+            className="text-snl-accent font-semibold underline hover:text-snl-accent-hover"
           >
             BibleWise
           </Link>{" "}
           and{" "}
           <Link
             href="/projects/greennexus"
-            className="text-snl-accent font-semibold underline hover:text-white"
+            className="text-snl-accent font-semibold underline hover:text-snl-accent-hover"
           >
             GreenNexus
           </Link>
@@ -364,7 +364,7 @@ export default function ArticleWebsiteCostContent() {
         </p>
 
         <div className="space-y-4">
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4 sm:p-5">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4 sm:p-5">
             <h3 className="font-heading font-bold text-snl-text text-sm sm:text-base text-snl-accent">
               Q1: &ldquo;What stack will you build this with, and why?&rdquo;
             </h3>
@@ -373,7 +373,7 @@ export default function ArticleWebsiteCostContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4 sm:p-5">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4 sm:p-5">
             <h3 className="font-heading font-bold text-snl-text text-sm sm:text-base text-snl-accent">
               Q2: &ldquo;How do you ensure mobile speed and Core Web Vitals?&rdquo;
             </h3>
@@ -382,7 +382,7 @@ export default function ArticleWebsiteCostContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4 sm:p-5">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4 sm:p-5">
             <h3 className="font-heading font-bold text-snl-text text-sm sm:text-base text-snl-accent">
               Q3: &ldquo;Who owns the code repository and cloud hosting accounts?&rdquo;
             </h3>
@@ -391,7 +391,7 @@ export default function ArticleWebsiteCostContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4 sm:p-5">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4 sm:p-5">
             <h3 className="font-heading font-bold text-snl-text text-sm sm:text-base text-snl-accent">
               Q4: &ldquo;How is security and payment data handled?&rdquo;
             </h3>
@@ -400,7 +400,7 @@ export default function ArticleWebsiteCostContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4 sm:p-5">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4 sm:p-5">
             <h3 className="font-heading font-bold text-snl-text text-sm sm:text-base text-snl-accent">
               Q5: &ldquo;What happens post-launch if something breaks?&rdquo;
             </h3>
@@ -408,7 +408,7 @@ export default function ArticleWebsiteCostContent() {
               Professional studios offer structured warranty periods and ongoing{" "}
               <Link
                 href="/services/maintenance-scale"
-                className="text-snl-accent underline hover:text-white"
+                className="text-snl-accent underline hover:text-snl-accent-hover"
               >
                 maintenance &amp; scaling agreements
               </Link>{" "}
@@ -428,7 +428,7 @@ export default function ArticleWebsiteCostContent() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <h3 className="font-heading font-bold text-snl-text text-sm">
               ⚡ 100/100 Core Web Vitals
             </h3>
@@ -437,7 +437,7 @@ export default function ArticleWebsiteCostContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <h3 className="font-heading font-bold text-snl-text text-sm">
               🔒 Zero-Compromise Security
             </h3>
@@ -446,7 +446,7 @@ export default function ArticleWebsiteCostContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <h3 className="font-heading font-bold text-snl-text text-sm">
               📈 Conversion Architecture
             </h3>
@@ -455,7 +455,7 @@ export default function ArticleWebsiteCostContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <h3 className="font-heading font-bold text-snl-text text-sm">
               🔍 Rich Search Schema Markup
             </h3>

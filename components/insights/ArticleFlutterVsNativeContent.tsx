@@ -18,7 +18,7 @@ export default function ArticleFlutterVsNativeContent() {
         <p>
           Today, that landscape has transformed completely. With Google&apos;s introduction of the Impeller rendering engine, <strong>Flutter compiles directly to native ARM machine code</strong>, delivering blistering 60 to 120 FPS performance while cutting development and maintenance costs in half.
         </p>
-        <div className="bg-[#111318] border-l-4 border-snl-accent p-5 rounded-r-xl my-6">
+        <div className="bg-snl-card border-l-4 border-snl-accent p-5 rounded-r-xl my-6">
           <p className="text-sm italic text-snl-text font-medium">
             &ldquo;For over 90% of commercial, consumer, and enterprise mobile applications, Flutter is the superior business and technical choice. Building separate native codebases is now an expensive luxury reserved for niche hardware edge cases.&rdquo;
           </p>
@@ -35,7 +35,7 @@ export default function ArticleFlutterVsNativeContent() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5 space-y-2">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5 space-y-2">
             <span className="text-xs font-mono text-amber-400 font-semibold uppercase">Legacy Hybrid Frameworks</span>
             <h3 className="font-heading font-bold text-sm text-snl-text">Web-View / Bridge Wrappers</h3>
             <p className="text-xs text-snl-muted leading-relaxed">
@@ -43,7 +43,7 @@ export default function ArticleFlutterVsNativeContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-accent/40 rounded-xl p-5 space-y-2">
+          <div className="bg-snl-bg-sec border border-snl-accent/40 rounded-xl p-5 space-y-2">
             <span className="text-xs font-mono text-snl-accent font-semibold uppercase">Flutter (Google)</span>
             <h3 className="font-heading font-bold text-sm text-snl-text">Direct Impeller GPU Canvas</h3>
             <p className="text-xs text-snl-muted leading-relaxed">
@@ -64,14 +64,14 @@ export default function ArticleFlutterVsNativeContent() {
 
         <div className="overflow-x-auto border border-snl-border rounded-xl">
           <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="bg-[#111318] border-b border-snl-border text-snl-text font-mono uppercase text-[11px]">
+            <thead className="bg-snl-card border-b border-snl-border text-snl-text font-mono uppercase text-[11px]">
               <tr>
                 <th className="p-4">Dimension</th>
                 <th className="p-4 text-snl-accent">Flutter (Cross-Platform)</th>
                 <th className="p-4 text-snl-muted">Pure Native (Swift + Kotlin)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-snl-border bg-[#0D0F12] text-snl-muted">
+            <tbody className="divide-y divide-snl-border bg-snl-bg-sec text-snl-muted">
               <tr>
                 <td className="p-4 font-semibold text-snl-text">Codebase Count</td>
                 <td className="p-4 text-emerald-400 font-semibold">1 Unified Codebase (Dart)</td>
@@ -117,7 +117,7 @@ export default function ArticleFlutterVsNativeContent() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5 space-y-3">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5 space-y-3">
             <span className="text-xs font-mono text-snl-accent uppercase tracking-wider">With Flutter</span>
             <h3 className="font-heading font-bold text-xl text-emerald-400">KES 250,000 – 600,000</h3>
             <p className="text-xs text-snl-muted leading-relaxed">
@@ -125,7 +125,7 @@ export default function ArticleFlutterVsNativeContent() {
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-5 space-y-3">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-5 space-y-3">
             <span className="text-xs font-mono text-snl-subtle uppercase tracking-wider">With Dual Native Teams</span>
             <h3 className="font-heading font-bold text-xl text-snl-text">KES 600,000 – 1,400,000+</h3>
             <p className="text-xs text-snl-muted leading-relaxed">
@@ -145,19 +145,19 @@ export default function ArticleFlutterVsNativeContent() {
         </p>
 
         <div className="space-y-3 text-xs sm:text-sm text-snl-muted">
-          <div className="flex items-start gap-2.5 bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="flex items-start gap-2.5 bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <CheckCircle2 className="w-4 h-4 text-snl-accent shrink-0 mt-0.5" />
             <span><strong>E-Commerce &amp; On-Demand Marketplace Apps:</strong> Fast checkout dialogues, interactive catalogs, push notifications, and M-Pesa STK integration.</span>
           </div>
-          <div className="flex items-start gap-2.5 bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="flex items-start gap-2.5 bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <CheckCircle2 className="w-4 h-4 text-snl-accent shrink-0 mt-0.5" />
             <span><strong>Fintech &amp; Business Management Tools:</strong> Beautiful charting, multi-factor authentication, account statements, and live transaction feeds.</span>
           </div>
-          <div className="flex items-start gap-2.5 bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="flex items-start gap-2.5 bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <CheckCircle2 className="w-4 h-4 text-snl-accent shrink-0 mt-0.5" />
             <span><strong>Real-Time Telematics &amp; Microlearning:</strong> Apps like <Link href="/projects/gist-and-gain" className="text-snl-accent underline">Gist &amp; Gain</Link> featuring rapid AI audio synthesis and interactive spaced-repetition flashcards.</span>
           </div>
-          <div className="flex items-start gap-2.5 bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="flex items-start gap-2.5 bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <CheckCircle2 className="w-4 h-4 text-snl-accent shrink-0 mt-0.5" />
             <span><strong>AI-Powered Applications:</strong> Apps like <Link href="/projects/biblewise" className="text-snl-accent underline">BibleWise</Link> featuring streaming conversational AI tokens and structured local study data.</span>
           </div>
@@ -174,21 +174,21 @@ export default function ArticleFlutterVsNativeContent() {
         </p>
 
         <div className="space-y-3">
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <p className="text-sm font-semibold text-snl-text">1. Heavy Augmented Reality &amp; LiDAR Scanning</p>
             <p className="text-xs text-snl-muted mt-0.5">
               Apps requiring direct low-level access to Apple ARKit LiDAR sensors or advanced Android ARCore depth APIs.
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <p className="text-sm font-semibold text-snl-text">2. Triple-A 3D Mobile Games</p>
             <p className="text-xs text-snl-muted mt-0.5">
               High-end 3D graphics games requiring complex physics simulations should be engineered in dedicated game engines like Unreal Engine or Unity.
             </p>
           </div>
 
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4">
             <p className="text-sm font-semibold text-snl-text">3. Custom Bluetooth Hardware Firmware Drivers</p>
             <p className="text-xs text-snl-muted mt-0.5">
               Apps that directly interface with custom proprietary medical or IoT hardware via raw BLE packet sockets.
@@ -207,15 +207,15 @@ export default function ArticleFlutterVsNativeContent() {
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4 text-center space-y-1">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4 text-center space-y-1">
             <p className="text-xl font-heading font-bold text-snl-accent">BibleWise</p>
             <p className="text-xs text-snl-muted">AI Bible coach · Live on Google Play</p>
           </div>
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4 text-center space-y-1">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4 text-center space-y-1">
             <p className="text-xl font-heading font-bold text-amber-400">Gist &amp; Gain</p>
             <p className="text-xs text-snl-muted">Audio micro-lessons · In development</p>
           </div>
-          <div className="bg-[#0D0F12] border border-snl-border rounded-xl p-4 text-center space-y-1">
+          <div className="bg-snl-bg-sec border border-snl-border rounded-xl p-4 text-center space-y-1">
             <p className="text-xl font-heading font-bold text-emerald-400">Nyimbo za Jeshi</p>
             <p className="text-xs text-snl-muted">Swahili hymnal · Works offline</p>
           </div>
@@ -224,11 +224,11 @@ export default function ArticleFlutterVsNativeContent() {
         <div className="pt-2">
           <p className="text-sm text-snl-muted">
             Looking to engineer your next mobile app with speed, elegance, and cost efficiency? Explore our{" "}
-            <Link href="/services/mobile-applications" className="text-snl-accent font-semibold underline hover:text-white">
+            <Link href="/services/mobile-applications" className="text-snl-accent font-semibold underline hover:text-snl-accent-hover">
               Mobile App Development Services
             </Link>{" "}
             or view our full{" "}
-            <Link href="/projects" className="text-snl-accent font-semibold underline hover:text-white">
+            <Link href="/projects" className="text-snl-accent font-semibold underline hover:text-snl-accent-hover">
               Projects Portfolio
             </Link>
             .
