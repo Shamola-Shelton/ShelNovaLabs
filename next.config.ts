@@ -47,6 +47,9 @@ const nextConfig: NextConfig = {
       // The app was first published as "Ciudadano"; keep old links working.
       { source: "/ciudadano/privacy", destination: "/us-citizenship-test/privacy", permanent: true },
       { source: "/ciudadano/terms", destination: "/us-citizenship-test/terms", permanent: true },
+      // Short links for Ludo: Heist; the pages live under /apps/ludo-heist.
+      { source: "/ludo-heist", destination: "/apps/ludo-heist/privacy", permanent: true },
+      { source: "/ludo-heist/:path*", destination: "/apps/ludo-heist/:path*", permanent: true },
     ];
   },
   async headers() {
