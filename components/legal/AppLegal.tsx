@@ -173,7 +173,7 @@ export function GoogleLinks() {
 }
 
 /** Rights under Kenya's Data Protection Act 2019 and other laws. */
-export function YourRights({ extra }: { extra?: ReactNode }) {
+export function YourRights({ extra, handled }: { extra?: ReactNode; handled?: ReactNode }) {
   return (
     <>
       <p className="mb-3">
@@ -184,8 +184,13 @@ export function YourRights({ extra }: { extra?: ReactNode }) {
         information to confirm the request is genuine.
       </p>
       <p className="mb-3">
-        Because the app has no accounts and we do not hold your in-app data on our servers, most requests are handled on
-        your device: you can clear the app&apos;s data or uninstall it. For data held by Google for advertising, use
+        {handled ?? (
+          <>
+            Because the app has no accounts and we do not hold your in-app data on our servers, most requests are
+            handled on your device: you can clear the app&apos;s data or uninstall it.
+          </>
+        )}{" "}
+        For data held by Google for advertising, use
         your device&apos;s ad settings or{" "}
         <Ext href="https://myadcenter.google.com/">Google&apos;s My Ad Center</Ext>.
         {extra}

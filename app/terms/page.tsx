@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 
 // Apps with their own terms. Those terms take precedence for that app (section 1).
 const appTerms = [
+  { name: "Ludo: Heist — Battle Royale", href: "/apps/ludo-heist/terms" },
   { name: "Sancta: Catholic Prayer & Bible", href: "/sancta/terms" },
   { name: "SDA Worship and Hymnal", href: "/sda/terms" },
   { name: "PupGrid: Puppy Sudoku", href: "/pupgrid/terms" },

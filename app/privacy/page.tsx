@@ -54,6 +54,17 @@ export default function PrivacyPolicy() {
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <Link
+                href="/apps/ludo-heist/privacy"
+                className="block p-4 border border-snl-border rounded-lg bg-snl-bg hover:border-snl-violet transition-colors group"
+              >
+                <p className="text-snl-text font-bold group-hover:text-snl-violet transition-colors">
+                  Ludo: Heist — Battle Royale →
+                </p>
+                <p className="text-xs text-snl-muted mt-1">
+                  Privacy policy, online play, Google sign-in, purchases, opt-in diagnostics, AdMob disclosures, terms, and data deletion for Ludo: Heist.
+                </p>
+              </Link>
+              <Link
                 href="/sancta/privacy"
                 className="block p-4 border border-snl-border rounded-lg bg-snl-bg hover:border-snl-violet transition-colors group"
               >
