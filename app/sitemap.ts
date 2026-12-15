@@ -49,6 +49,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tea254/terms",
     "/tea254/delete-account",
     "/tea254/child-safety",
+    "/apps/njia/privacy",
+    "/apps/njia/terms",
+    "/apps/rebus-puzzle/privacy",
+    "/apps/rebus-puzzle/terms",
+    "/apps/borderline/privacy",
+    "/apps/borderline/terms",
   ].map((path) => ({ url: `${baseUrl}${path}`, lastModified: siteUpdated, changeFrequency: "yearly" as const, priority: 0.4 }));
 
   const servicePages: MetadataRoute.Sitemap = servicesData.map((service) => ({

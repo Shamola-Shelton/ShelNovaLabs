@@ -174,6 +174,39 @@ export default function PrivacyPolicy() {
                   Privacy policy, anonymous accounts, confessions, Anonymous Match safety, terms, and account deletion for Tea254.
                 </p>
               </Link>
+              <Link
+                href="/apps/njia/privacy"
+                className="block p-4 border border-snl-border rounded-lg bg-snl-bg hover:border-snl-violet transition-colors group"
+              >
+                <p className="text-snl-text font-bold group-hover:text-snl-violet transition-colors">
+                  Njia: KCSE Cluster Points →
+                </p>
+                <p className="text-xs text-snl-muted mt-1">
+                  Privacy policy, on-device grades, data updates, AdMob disclosures, and terms for Njia.
+                </p>
+              </Link>
+              <Link
+                href="/apps/rebus-puzzle/privacy"
+                className="block p-4 border border-snl-border rounded-lg bg-snl-bg hover:border-snl-violet transition-colors group"
+              >
+                <p className="text-snl-text font-bold group-hover:text-snl-violet transition-colors">
+                  Rebus Puzzle →
+                </p>
+                <p className="text-xs text-snl-muted mt-1">
+                  Privacy policy, on-device progress, AdMob disclosures, and terms for Rebus Puzzle.
+                </p>
+              </Link>
+              <Link
+                href="/apps/borderline/privacy"
+                className="block p-4 border border-snl-border rounded-lg bg-snl-bg hover:border-snl-violet transition-colors group"
+              >
+                <p className="text-snl-text font-bold group-hover:text-snl-violet transition-colors">
+                  Borderline: Guess the Country →
+                </p>
+                <p className="text-xs text-snl-muted mt-1">
+                  Privacy policy, local reminders, AdMob disclosures, and terms for Borderline.
+                </p>
+              </Link>
             </div>
           </section>
 

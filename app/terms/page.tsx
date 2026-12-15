@@ -20,6 +20,9 @@ const appTerms = [
   { name: "Jobfind", href: "/jobfind/terms" },
   { name: "US Citizenship Test 2026", href: "/us-citizenship-test/terms" },
   { name: "Tea254: Kenya Campus Chat", href: "/tea254/terms" },
+  { name: "Njia: KCSE Cluster Points", href: "/apps/njia/terms" },
+  { name: "Rebus Puzzle", href: "/apps/rebus-puzzle/terms" },
+  { name: "Borderline: Guess the Country", href: "/apps/borderline/terms" },
 ];
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
