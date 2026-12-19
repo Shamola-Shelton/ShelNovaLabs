@@ -625,8 +625,8 @@ export const projectsData: CaseStudy[] = [
   {
     id: "cargo-jam",
     index: "18",
-    name: "Cargo Jam: Harbor Puzzle",
-    tagline: "Sort colourful containers onto trucks in a 3D harbour puzzle.",
+    name: "Cargo Jam: Color Sort Puzzle",
+    tagline: "Color sort puzzle: load colorful containers onto trucks in a 3D harbor.",
     category: "game",
     tags: ["Mobile Game", "Puzzle", "Cocos Creator", "3D"],
     status: "beta",

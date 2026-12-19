@@ -15,9 +15,9 @@ import {
 } from "@/components/legal/AppLegal";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Cargo Jam: Harbor Puzzle | ShelNova Labs",
+  title: "Privacy Policy — Cargo Jam: Color Sort Puzzle | ShelNova Labs",
   description:
-    "Privacy Policy for Cargo Jam: Harbor Puzzle by ShelNova Labs Ltd. Progress stays on your device; Firebase analytics and crash reports; ads by Google AdMob.",
+    "Privacy Policy for Cargo Jam: Color Sort Puzzle by ShelNova Labs Ltd. Progress stays on your device; Firebase analytics and crash reports; ads by Google AdMob.",
   alternates: { canonical: "/apps/cargo-jam/privacy" },
 };
 
@@ -31,7 +31,7 @@ const events: [string, string][] = [
 export default function CargoJamPrivacyPolicy() {
   return (
     <AppLegalShell
-      app="Cargo Jam: Harbor Puzzle"
+      app="Cargo Jam: Color Sort Puzzle"
       title="Privacy Policy"
       updated="19 December 2026"
       otherHref="/apps/cargo-jam/terms"
@@ -40,7 +40,7 @@ export default function CargoJamPrivacyPolicy() {
       <Section n={1} title="Who we are">
         <p>
           ShelNova Labs Ltd., a company based in Nairobi, Kenya (&quot;we&quot;, &quot;us&quot;), publishes{" "}
-          <B>Cargo Jam: Harbor Puzzle</B>{" "}(&quot;the game&quot;, package <B>com.shelnova.cargojam</B>), a 3D
+          <B>Cargo Jam: Color Sort Puzzle</B>{" "}(&quot;the game&quot;, package <B>com.shelnova.cargojam</B>), a 3D
           container-sorting puzzle game for Android. We are the data controller for the game under Kenya&apos;s Data
           Protection Act, 2019. This policy explains what data the game handles, why, who receives it and the choices
           you have.

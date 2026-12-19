@@ -17,7 +17,7 @@ const appTerms = [
   { name: "WordNova", href: "/wordnova/terms" },
   { name: "Etymon", href: "/etymon/terms" },
   { name: "Wash Rush: Car Wash Tycoon", href: "/wash-rush/terms" },
-  { name: "Cargo Jam: Harbor Puzzle", href: "/apps/cargo-jam/terms" },
+  { name: "Cargo Jam: Color Sort Puzzle", href: "/apps/cargo-jam/terms" },
   { name: "AI Interview", href: "/ai-interview/terms" },
   { name: "Jobfind", href: "/jobfind/terms" },
   { name: "US Citizenship Test 2026", href: "/us-citizenship-test/terms" },

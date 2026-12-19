@@ -6,7 +6,7 @@ Live at [shelnovalabs.com](https://shelnovalabs.com). Founder portfolio at [shel
 
 ## Products
 
-Live on Google Play (developer page "ShelNova Labs"): Sancta, BibleWise, Kadi Classic, PupGrid (Puppy Sudoku), WordNova (Four of a Kind), Wash Rush, Nyimbo za Jeshi la Wokovu (Salvation Army Songs), SDA Worship & Hymnal, AI Interview Coach, Etymon, US Citizenship Test 2026 and Jobfind. Also live: JiraniFy (jiranify.com) and CareerOps (open source on GitHub). Coming soon: Cargo Jam: Harbor Puzzle.
+Live on Google Play (developer page "ShelNova Labs"): Sancta, BibleWise, Kadi Classic, PupGrid (Puppy Sudoku), WordNova (Four of a Kind), Wash Rush, Nyimbo za Jeshi la Wokovu (Salvation Army Songs), SDA Worship & Hymnal, AI Interview Coach, Etymon, US Citizenship Test 2026 and Jobfind. Also live: JiraniFy (jiranify.com) and CareerOps (open source on GitHub). Coming soon: Cargo Jam: Color Sort Puzzle.
 
 Project content, real Google Play download brackets and icons live in `data/projectsData.ts`; site-wide totals are computed in `data/stats.ts`. Never add usage numbers that can't be verified.
 

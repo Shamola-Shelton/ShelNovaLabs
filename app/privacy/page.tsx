@@ -135,7 +135,7 @@ export default function PrivacyPolicy() {
                 className="block p-4 border border-snl-border rounded-lg bg-snl-bg hover:border-snl-violet transition-colors group"
               >
                 <p className="text-snl-text font-bold group-hover:text-snl-violet transition-colors">
-                  Cargo Jam: Harbor Puzzle →
+                  Cargo Jam: Color Sort Puzzle →
                 </p>
                 <p className="text-xs text-snl-muted mt-1">
                   Privacy policy, Firebase analytics and crash reports, AdMob disclosures, and terms for Cargo Jam.

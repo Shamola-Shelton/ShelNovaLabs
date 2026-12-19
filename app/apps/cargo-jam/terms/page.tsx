@@ -13,8 +13,8 @@ import {
 } from "@/components/legal/AppLegal";
 
 export const metadata: Metadata = {
-  title: "Terms of Use — Cargo Jam: Harbor Puzzle | ShelNova Labs",
-  description: "Terms of Use for Cargo Jam: Harbor Puzzle by ShelNova Labs Ltd.",
+  title: "Terms of Use — Cargo Jam: Color Sort Puzzle | ShelNova Labs",
+  description: "Terms of Use for Cargo Jam: Color Sort Puzzle by ShelNova Labs Ltd.",
   alternates: { canonical: "/apps/cargo-jam/terms" },
 };
 
@@ -23,7 +23,7 @@ const link = "text-snl-accent hover:underline";
 export default function CargoJamTerms() {
   return (
     <AppLegalShell
-      app="Cargo Jam: Harbor Puzzle"
+      app="Cargo Jam: Color Sort Puzzle"
       title="Terms of Use"
       updated="19 December 2026"
       otherHref="/apps/cargo-jam/privacy"
@@ -32,7 +32,7 @@ export default function CargoJamTerms() {
       <Section n={1} title="Agreement">
         <p>
           These terms are an agreement between you and ShelNova Labs Ltd. (&quot;we&quot;, &quot;us&quot;) for the use
-          of <B>Cargo Jam: Harbor Puzzle</B>{" "}(&quot;the game&quot;). By installing or playing the game you accept
+          of <B>Cargo Jam: Color Sort Puzzle</B>{" "}(&quot;the game&quot;). By installing or playing the game you accept
           them. If you do not accept them, do not play. The game is made for players aged 13 and over; if you are under
           18, please read these terms with a parent or guardian.
         </p>
