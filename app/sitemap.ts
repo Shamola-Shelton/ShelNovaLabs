@@ -35,6 +35,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/etymon/terms",
     "/wash-rush/privacy",
     "/wash-rush/terms",
+    "/apps/cargo-jam/privacy",
+    "/apps/cargo-jam/terms",
     "/ai-interview/privacy",
     "/ai-interview/terms",
     "/ai-interview/delete-account",

@@ -622,6 +622,32 @@ export const projectsData: CaseStudy[] = [
     mockupType: "dashboard",
     primaryBadge: "AI & ClimateTech",
   },
+  {
+    id: "cargo-jam",
+    index: "18",
+    name: "Cargo Jam: Harbor Puzzle",
+    tagline: "Sort colourful containers onto trucks in a 3D harbour puzzle.",
+    category: "game",
+    tags: ["Mobile Game", "Puzzle", "Cocos Creator", "3D"],
+    status: "beta",
+    statusLabel: "Coming soon to Google Play",
+    accentColor: "#f59e0b",
+    summary:
+      "A 3D sorting puzzle set in a harbour: tap stacks of cargo containers to load them onto waiting trucks by colour, using a small yard to park boxes, across a 500-level campaign.",
+    challenge:
+      "Sorting puzzles are only fun when every level is fair: a hidden dead end feels like cheating, and too easy gets boring fast. A large campaign also needs difficulty that rises steadily rather than jumping around.",
+    approach:
+      "Every level is generated from a seed and checked by an exact solver before it ships, so each one is proven solvable. Levels are scored for difficulty and scheduled into easy, medium and hard bands, with new mechanics such as mystery boxes introduced one at a time. Built in Cocos Creator, with Firebase and optional rewarded ads for boosters.",
+    result:
+      "500 solver-verified levels that play offline, with progress saved on the device. Launching on Android.",
+    legalLinks: [
+      { label: "Privacy Policy", href: "/apps/cargo-jam/privacy" },
+      { label: "Terms of Use", href: "/apps/cargo-jam/terms" },
+    ],
+    platforms: "Android",
+    mockupType: "mobile",
+    primaryBadge: "Puzzle Game",
+  },
 ];
 
 export const servicesData = [
