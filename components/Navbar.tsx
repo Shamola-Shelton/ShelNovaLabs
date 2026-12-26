@@ -41,8 +41,8 @@ export default function Navbar() {
     <header className="snl-nav" data-scrolled={scrolled || menuOpen}>
       <div className="snl-nav__inner">
         <Link href="/" className="snl-nav__brand" aria-label="ShelNova Labs, home">
-          <Image src="/images/logo.png" alt="" width={30} height={26} priority />
-          <strong>ShelNova Labs</strong>
+          {/* Primary lockup (cobalt icon, Midnight wordmark). Kept at 160 px+ wide per the brand kit. */}
+          <Image src="/brand/shelnova-labs-primary.svg" alt="ShelNova Labs" width={174} height={29} priority />
         </Link>
 
         <nav aria-label="Main navigation" className="snl-nav__links">

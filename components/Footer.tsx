@@ -29,8 +29,7 @@ export default function Footer() {
         <div className="snl-footer__grid">
           <div>
             <Link href="/" className="snl-footer__brand" aria-label="ShelNova Labs, home">
-              <Image src="/images/logo.png" alt="" width={30} height={26} />
-              <strong>ShelNova Labs</strong>
+              <Image src="/brand/shelnova-labs-primary.svg" alt="ShelNova Labs" width={186} height={31} />
             </Link>
             <p className="snl-footer__about">
               An independent product studio in Nairobi, Kenya. We ship our own apps and games, and build web, mobile and AI products for others.

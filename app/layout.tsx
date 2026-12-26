@@ -44,13 +44,7 @@ export const metadata: Metadata = {
   authors: [{ name: "ShelNova Labs Ltd.", url: "https://shelnovalabs.com" }],
   creator: "ShelNova Labs Ltd.",
   publisher: "ShelNova Labs Ltd.",
-  icons: {
-    icon: [
-      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
-      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
-    ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
-  },
+  // Icons come from the file conventions: app/favicon.ico, app/icon.svg and app/apple-icon.png (Nova monogram).
   manifest: "/manifest.webmanifest",
   openGraph: {
     title: "ShelNova Labs | Web & Mobile App Development in Kenya",

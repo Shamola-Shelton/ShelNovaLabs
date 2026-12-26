@@ -127,7 +127,7 @@ export default async function InsightArticlePage({
       name: "ShelNova Labs",
       logo: {
         "@type": "ImageObject",
-        url: "https://shelnovalabs.com/images/logo.png",
+        url: "https://shelnovalabs.com/brand/shelnova-labs-primary.png",
       },
     },
     articleSection: article.category,

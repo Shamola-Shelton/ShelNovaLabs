@@ -22,6 +22,15 @@ These URLs are linked from Google Play / App Store listings. **Do not move, rena
 - `/jobfind/*`, `/ai-interview/*`, `/sda/*`, `/etymon/*`, `/us-citizenship-test/*`, `/tea254/*`
 - `/apps/cargo-jam/privacy`, `/apps/cargo-jam/terms`
 
+## Brand
+
+The Nova monogram kit (December 2026) lives in `public/brand/`: SVG masters for the Primary, Dark, Monochrome and White lockups and the standalone Nova icon. The kit's notes are in `assets/brand/README.txt`.
+
+- **Palette:** Nova Cobalt `#2855F5`, Midnight `#0B1020`, Nova Blue `#7897FF` (cobalt on dark surfaces) and White. These are the `--color-snl-accent`, `--color-snl-ink`/`text` and `--color-snl-nova-blue` tokens in `app/globals.css`.
+- **Which lockup:** Primary on light sections, Dark on dark ones. Keep the horizontal lockup at 160 px wide or more and use the icon alone below that.
+- **Rules:** leave one sparkle-width of clear space, and never skew, stretch, recolour or add effects.
+- **Icons:** `app/favicon.ico`, `app/icon.svg`, `app/apple-icon.png` and the `public/icon-*.png` manifest icons are generated from `public/brand/nova-icon.svg`. Regenerate them from that master rather than editing them by hand.
+
 ## Tech stack
 
 Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, hosted on Vercel.

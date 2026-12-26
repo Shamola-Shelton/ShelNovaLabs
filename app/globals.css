@@ -2,7 +2,7 @@
 
 /* ─────────────────────────────────────────────────────────────
    ShelNova Labs design system
-   Warm paper + ink, with cobalt taken from the logo's nova star.
+   Warm paper + Midnight ink, with Nova Cobalt from the Nova monogram.
    Every text colour below passes WCAG AA on bg, bg-sec and card.
    ───────────────────────────────────────────────────────────── */
 @theme {
@@ -12,13 +12,14 @@
   --color-snl-card-hover: #F7F6F2;
   --color-snl-border: #E6E4DE;
   --color-snl-border-light: #D6D3CB;
-  --color-snl-text: #0B0B0F;
+  --color-snl-text: #0B1020;
   --color-snl-muted: #55565F;
   --color-snl-subtle: #6B6B74;
-  --color-snl-accent: #1D3BF0;
-  --color-snl-accent-hover: #1530C9;
+  --color-snl-accent: #2855F5;
+  --color-snl-accent-hover: #2149DC;
+  --color-snl-nova-blue: #7897FF; /* brand: cobalt for dark surfaces */
   --color-snl-violet: #5B3DF5;
-  --color-snl-ink: #0B0B0F;
+  --color-snl-ink: #0B1020;
   --color-snl-amber: #B4530A;
   --color-snl-green: #0F7A3D;
 
@@ -28,9 +29,9 @@
 }
 
 :root {
-  --snl-shadow-sm: 0 1px 2px rgba(11, 11, 15, .04), 0 1px 1px rgba(11, 11, 15, .03);
-  --snl-shadow-md: 0 1px 2px rgba(11, 11, 15, .04), 0 8px 24px -8px rgba(11, 11, 15, .10);
-  --snl-shadow-lg: 0 2px 4px rgba(11, 11, 15, .04), 0 24px 48px -16px rgba(11, 11, 15, .18);
+  --snl-shadow-sm: 0 1px 2px rgba(11, 16, 32, .04), 0 1px 1px rgba(11, 16, 32, .03);
+  --snl-shadow-md: 0 1px 2px rgba(11, 16, 32, .04), 0 8px 24px -8px rgba(11, 16, 32, .10);
+  --snl-shadow-lg: 0 2px 4px rgba(11, 16, 32, .04), 0 24px 48px -16px rgba(11, 16, 32, .18);
   --snl-ease: cubic-bezier(.16, 1, .3, 1);
 }
 
@@ -67,7 +68,7 @@ body {
 }
 .skip-link:focus { left: 0; }
 
-::selection { background: rgba(29, 59, 240, .16); color: var(--color-snl-text); }
+::selection { background: rgba(40, 85, 245, .16); color: var(--color-snl-text); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -93,8 +94,8 @@ body {
 .snl-nav[data-scrolled="true"] { border-color: var(--color-snl-border); background: rgba(250, 250, 247, .92); }
 .snl-nav__inner { width: min(100% - 40px, 1180px); margin-inline: auto; height: 68px; display: flex; align-items: center; gap: 28px; }
 .snl-nav__brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.snl-nav__brand img { width: 30px; height: auto; }
-.snl-nav__brand strong { font: 600 17px/1 var(--font-heading); letter-spacing: -.03em; }
+/* Brand kit: horizontal lockup never below 160 px wide; never stretched. */
+.snl-nav__brand img { display: block; width: 174px; min-width: 160px; height: auto; }
 .snl-nav__links { display: flex; align-items: center; gap: 4px; margin-inline: auto; }
 .snl-nav__links a { padding: 8px 12px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--color-snl-muted); transition: color .15s, background .15s; }
 .snl-nav__links a:hover { color: var(--color-snl-text); background: var(--color-snl-bg-sec); }
@@ -123,7 +124,7 @@ body {
 }
 .snl-btn:active { transform: translateY(1px); }
 .snl-btn--ink { background: var(--color-snl-ink); color: #fff; box-shadow: var(--snl-shadow-md); }
-.snl-btn--ink:hover { background: #24242b; transform: translateY(-1px); }
+.snl-btn--ink:hover { background: #1A2238; transform: translateY(-1px); }
 .snl-btn--line { background: var(--color-snl-card); color: var(--color-snl-text); border: 1px solid var(--color-snl-border-light); }
 .snl-btn--line:hover { border-color: var(--color-snl-text); }
 .snl-btn--sm { padding: 9px 15px; font-size: 13.5px; }
@@ -146,8 +147,7 @@ body {
 .snl-footer__inner { width: min(100% - 40px, 1180px); margin-inline: auto; padding: 64px 0 28px; }
 .snl-footer__grid { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 40px; }
 .snl-footer__brand { display: flex; align-items: center; gap: 10px; color: var(--color-snl-text); }
-.snl-footer__brand img { width: 30px; height: auto; }
-.snl-footer__brand strong { font: 600 18px var(--font-heading); letter-spacing: -.03em; }
+.snl-footer__brand img { display: block; width: 186px; min-width: 160px; height: auto; }
 .snl-footer__about { margin-top: 14px; max-width: 300px; line-height: 1.65; }
 .snl-footer h2 { font: 600 13px var(--font-inter); color: var(--color-snl-text); margin-bottom: 14px; }
 .snl-footer ul { display: grid; gap: 10px; }
@@ -166,7 +166,7 @@ body {
 .snl-cta::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background:
-    radial-gradient(600px 300px at 85% 0%, rgba(29, 59, 240, .55), transparent 70%),
+    radial-gradient(600px 300px at 85% 0%, rgba(40, 85, 245, .55), transparent 70%),
     radial-gradient(500px 260px at 0% 100%, rgba(91, 61, 245, .35), transparent 70%);
 }
 .snl-cta::after {
@@ -207,7 +207,7 @@ body {
 [data-snl-page] a[class*="bg-snl-bg-sec"]:hover, [data-snl-page] a[class*="bg-snl-card"]:hover { box-shadow: var(--snl-shadow-lg); }
 [data-snl-page] [class*="bg-snl-bg-sec"] { background-color: var(--color-snl-card); }
 [data-snl-page] a[class*="bg-snl-accent"] { background: var(--color-snl-ink); color: #fff; text-transform: none; letter-spacing: 0; box-shadow: var(--snl-shadow-md); }
-[data-snl-page] a[class*="bg-snl-accent"]:hover { background: #24242b; }
+[data-snl-page] a[class*="bg-snl-accent"]:hover { background: #1A2238; }
 [data-snl-page] input, [data-snl-page] textarea, [data-snl-page] select { background: var(--color-snl-card); border-radius: 12px; }
 @media (max-width: 640px) { [data-snl-page] { padding-top: 44px !important; } }
 

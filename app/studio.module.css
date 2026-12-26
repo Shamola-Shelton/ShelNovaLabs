@@ -12,8 +12,8 @@
 .hero::before {
   content: ""; position: absolute; inset: -68px -50vw 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(520px 380px at 78% 42%, rgba(29, 59, 240, .14), transparent 70%),
-    radial-gradient(rgba(11, 11, 15, .07) 1px, transparent 1px);
+    radial-gradient(520px 380px at 78% 42%, rgba(40, 85, 245, .14), transparent 70%),
+    radial-gradient(rgba(11, 16, 32, .07) 1px, transparent 1px);
   background-size: 100% 100%, 26px 26px;
   mask-image: linear-gradient(to bottom, #000 55%, transparent);
 }
@@ -53,13 +53,13 @@
 
 /* Hero art: three real product screens fanned out on an orbit */
 .heroArt { position: relative; height: 580px; }
-.orbit { position: absolute; inset: 6% 2%; border: 1px solid rgba(29, 59, 240, .16); border-radius: 50%; transform: rotate(-18deg); }
-.orbitTwo { inset: 16% -6%; border-color: rgba(11, 11, 15, .08); transform: rotate(24deg); }
+.orbit { position: absolute; inset: 6% 2%; border: 1px solid rgba(40, 85, 245, .16); border-radius: 50%; transform: rotate(-18deg); }
+.orbitTwo { inset: 16% -6%; border-color: rgba(11, 16, 32, .08); transform: rotate(24deg); }
 .phone {
   position: absolute; top: 50%; left: 50%;
   width: 220px; aspect-ratio: 9 / 19; border-radius: 34px; overflow: hidden;
-  background: #111; border: 7px solid #0B0B0F;
-  box-shadow: 0 40px 80px -30px rgba(11, 11, 15, .45), 0 0 0 1px rgba(11, 11, 15, .12);
+  background: #111; border: 7px solid #0B1020;
+  box-shadow: 0 40px 80px -30px rgba(11, 16, 32, .45), 0 0 0 1px rgba(11, 16, 32, .12);
   transition: transform .6s var(--snl-ease);
 }
 .phone img { object-fit: cover; object-position: top; }
@@ -113,7 +113,7 @@
 /* ── Featured bento ───────────────────────────────────────────── */
 .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .card {
-  --tint: #1D3BF0;
+  --tint: #2855F5;
   position: relative; overflow: hidden; isolation: isolate;
   display: flex; flex-direction: column; min-height: 520px; border-radius: 28px;
   background: color-mix(in oklab, var(--tint) 9%, #fff);
@@ -132,8 +132,8 @@
 .card:hover .cardLink, .service:hover .cardLink { color: var(--accent); }
 .cardShot {
   position: relative; flex: 1; min-height: 260px; margin: 28px 36px -2px; border-radius: 26px 26px 0 0; overflow: hidden;
-  border: 6px solid #0B0B0F; border-bottom: 0;
-  box-shadow: 0 30px 60px -24px rgba(11, 11, 15, .45);
+  border: 6px solid #0B1020; border-bottom: 0;
+  box-shadow: 0 30px 60px -24px rgba(11, 16, 32, .45);
   transition: transform .6s var(--snl-ease);
 }
 .cardWide .cardShot { flex: 0 0 300px; margin: 48px 56px 0 0; }
@@ -155,7 +155,7 @@
 }
 .row:hover { border-color: var(--color-snl-border-light); box-shadow: var(--snl-shadow-md); }
 .rank { padding-top: 4px; font: 12px var(--font-mono); color: var(--color-snl-subtle); }
-.thumb { --tint: #1D3BF0; position: relative; width: 56px; height: 56px; border-radius: 14px; overflow: hidden; display: grid; place-items: center; background: color-mix(in oklab, var(--tint) 14%, #fff); }
+.thumb { --tint: #2855F5; position: relative; width: 56px; height: 56px; border-radius: 14px; overflow: hidden; display: grid; place-items: center; background: color-mix(in oklab, var(--tint) 14%, #fff); }
 .thumb img { object-fit: cover; object-position: top; }
 .thumb span { font: 600 24px var(--font-heading); color: var(--tint); }
 .rowBody { min-width: 0; }

@@ -74,7 +74,7 @@ export default function ShamolahPage() {
         </section>
         <section id="studio" className={s.section}>
           <Heading number="02">/about</Heading>
-          <div className={s.studio}><div className={s.studioLabel}><Image src="/images/logo.png" alt="" width={32} height={28} /> THE STUDIO I’M BUILDING</div><h3>One curious mind.<br /><span>A whole world of possibilities.</span></h3><p>ShelNova Labs is where I bring ideas to life. From a familiar Kenyan card game and puppy-themed puzzles to tools for studying Scripture and prayer, the goal is simple: make useful things, and make them thoughtfully.</p><Link href="/">Visit ShelNova Labs <ArrowUpRight size={15} /></Link></div>
+          <div className={s.studio}><div className={s.studioLabel}><Image src="/brand/nova-icon.svg" alt="" width={28} height={28} /> THE STUDIO I’M BUILDING</div><h3>One curious mind.<br /><span>A whole world of possibilities.</span></h3><p>ShelNova Labs is where I bring ideas to life. From a familiar Kenyan card game and puppy-themed puzzles to tools for studying Scripture and prayer, the goal is simple: make useful things, and make them thoughtfully.</p><Link href="/">Visit ShelNova Labs <ArrowUpRight size={15} /></Link></div>
         </section>
         <section id="built" className={s.section}>
           <Heading number="03">/things-i&apos;ve-built</Heading><p className={s.note}>Shipped through ShelNova Labs. Full case studies live on the studio site.</p>
