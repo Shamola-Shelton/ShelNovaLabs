@@ -648,6 +648,33 @@ export const projectsData: CaseStudy[] = [
     mockupType: "mobile",
     primaryBadge: "Puzzle Game",
   },
+  {
+    id: "tidy-garden",
+    index: "19",
+    name: "Tidy Garden: Arrange & Sort",
+    tagline: "Cozy sorting puzzle: find, sort and arrange everything in Nonna's messy garden.",
+    category: "game",
+    tags: ["Mobile Game", "Puzzle", "Unity", "Blender"],
+    status: "beta",
+    statusLabel: "Coming soon to Google Play",
+    accentColor: "#2f7d4f",
+    summary:
+      "A relaxing tidy-up game with real strategy: search heaps of garden things, sort them into the right boxes and keep five slots from filling up, across 100 levels in a garden, a potting shed, a greenhouse and a vegetable patch.",
+    challenge:
+      "A tidying game needs real heaps, with more than 200 things on top of each other, yet every thing must stay easy to see and touch on a small phone, and no level may be impossible.",
+    approach:
+      "Each level is generated, solved and stored with its solution, and simulated careful and casual players rate its difficulty. Biscuit the cat gives hints by playing ahead on a copy of the level. Built in Unity, with artwork modelled in Blender.",
+    result:
+      "100 levels that can all be won, with no timer, no account and progress saved on the device. Launching on Android.",
+    legalLinks: [
+      { label: "Privacy Policy", href: "/apps/tidy-garden/privacy" },
+      { label: "Terms of Use", href: "/apps/tidy-garden/terms" },
+      { label: "Trader Information", href: "/apps/tidy-garden/trader" },
+    ],
+    platforms: "Android",
+    mockupType: "mobile",
+    primaryBadge: "Puzzle Game",
+  },
 ];
 
 export const servicesData = [

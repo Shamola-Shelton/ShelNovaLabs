@@ -5,7 +5,7 @@ import { insightsArticles } from "@/data/insightsData";
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://shelnovalabs.com";
   // Bump when page content changes; new Date() would mark every page as changed on each deploy.
-  const siteUpdated = new Date("2026-12-30");
+  const siteUpdated = new Date("2027-01-01");
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${baseUrl}`, lastModified: siteUpdated, changeFrequency: "weekly", priority: 1.0 },
@@ -37,6 +37,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/wash-rush/terms",
     "/apps/cargo-jam/privacy",
     "/apps/cargo-jam/terms",
+    "/apps/tidy-garden/privacy",
+    "/apps/tidy-garden/terms",
+    "/apps/tidy-garden/trader",
     "/ai-interview/privacy",
     "/ai-interview/terms",
     "/ai-interview/delete-account",
