@@ -4,8 +4,11 @@ import {
   AppLegalShell,
   B,
   ContactCard,
+  Ext,
   List,
+  Mail,
   Section,
+  TermsAds,
   TermsGooglePlay,
   TermsLaw,
   TermsWarranty,
@@ -47,60 +50,79 @@ export default function TidyGardenTerms() {
 
       <Section n={3} title="Coins and help">
         <p>
-          You earn coins by finishing levels and can spend them on hints, answers, slots and boxes inside the game.
-          Coins cannot be bought with money. They have no money value and cannot be sold, exchanged or transferred.
-          They are stored only on your device, so they are lost if you clear the game&apos;s data or uninstall it
+          You earn coins by finishing levels, and you can also buy them. You spend them on hints, answers, slots and
+          boxes inside the game. Coins have no money value outside the game and cannot be sold, exchanged for money or
+          transferred. They are stored only on your device, so they are lost if you clear the game&apos;s data or uninstall it
           without a device backup. We may change prices and rewards in later versions.
         </p>
       </Section>
 
-      <Section n={4} title="Price, ads and purchases">
+      <Section n={4} title="Purchases">
+        <p className="mb-3">
+          The game is free, and every level can be played without buying anything. Optional purchases are made through
+          Google Play, which shows the price before you confirm and takes the payment. You get what you bought as soon
+          as Google Play confirms it. If you are under 18, ask a parent or guardian first.
+        </p>
         <p>
-          The game is free. It has no ads and no in-app purchases. If a later version adds them, we will update these
-          terms and the{" "}
-          <Link href="/apps/tidy-garden/privacy" className={link}>
-            Privacy Policy
-          </Link>{" "}
-          first. Your network provider may charge you for the download.
+          Refunds follow{" "}
+          <Ext href="https://support.google.com/googleplay/answer/2479637">Google Play&apos;s refund policy</Ext>{" "}and the
+          consumer law where you live. If a purchase does not arrive, email <Mail />{" "}with the order number. Lasting
+          purchases can be restored with the same Google account. Coins are used up and cannot be restored after you
+          uninstall the game.
         </p>
       </Section>
 
-      <Section n={5} title="Fair use">
+      <Section n={5} title="Advertising">
+        <TermsAds />
+      </Section>
+
+      <Section n={6} title="Fair use">
         <p className="mb-3">You agree not to:</p>
         <List>
           <li>decompile or modify the game, or extract its levels or artwork, except as the law allows</li>
+          <li>use cheats or tools that change coins, purchases, progress or ad rewards</li>
           <li>publish the game, its levels or its artwork as your own</li>
         </List>
         <p className="mt-3">You are welcome to stream, record and share yourself playing.</p>
       </Section>
 
-      <Section n={6} title="Intellectual property">
+      <Section n={7} title="Intellectual property">
         <p>
           The game, its levels, artwork, sounds and design belong to ShelNova Labs Ltd. or are used under licence.
           Third-party software, fonts and models included in the game stay under their own licences.
         </p>
       </Section>
 
-      <Section n={7} title="No warranty and limits on liability">
+      <Section n={8} title="No warranty and limits on liability">
         <TermsWarranty app="The game" />
       </Section>
 
-      <Section n={8} title="Changes and ending">
+      <Section n={9} title="Changes and ending">
         <p>
           We may update, change or stop the game, and may update these terms. Changes are posted on this page with a new
           date; playing after that means you accept them. You can stop at any time by uninstalling the game.
         </p>
       </Section>
 
-      <Section n={9} title="Google Play">
+      <Section n={10} title="Google Play">
         <TermsGooglePlay />
       </Section>
 
-      <Section n={10} title="Governing law">
+      <Section n={11} title="Governing law">
         <TermsLaw />
       </Section>
 
-      <ContactCard n={11} />
+      <Section n={12} title="Privacy">
+        <p>
+          How the game and Google handle data is explained in the{" "}
+          <Link href="/apps/tidy-garden/privacy" className={link}>
+            Privacy Policy
+          </Link>
+          .
+        </p>
+      </Section>
+
+      <ContactCard n={13} />
     </AppLegalShell>
   );
 }

@@ -160,7 +160,7 @@ export default function PrivacyPolicy() {
                   Tidy Garden: Arrange &amp; Sort →
                 </p>
                 <p className="text-xs text-snl-muted mt-1">
-                  Privacy policy, terms and trader information for Tidy Garden. No account, no ads, no analytics.
+                  Privacy policy, Firebase statistics, AdMob disclosures, purchases and data deletion for Tidy Garden.
                 </p>
               </Link>
               <Link

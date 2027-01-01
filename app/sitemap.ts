@@ -40,6 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/apps/tidy-garden/privacy",
     "/apps/tidy-garden/terms",
     "/apps/tidy-garden/trader",
+    "/apps/tidy-garden/delete-data",
     "/ai-interview/privacy",
     "/ai-interview/terms",
     "/ai-interview/delete-account",

@@ -21,7 +21,7 @@ These URLs are linked from Google Play / App Store listings. **Do not move, rena
 - `/wash-rush/privacy`, `/wash-rush/terms`
 - `/jobfind/*`, `/ai-interview/*`, `/sda/*`, `/etymon/*`, `/us-citizenship-test/*`, `/tea254/*`
 - `/apps/cargo-jam/privacy`, `/apps/cargo-jam/terms`
-- `/apps/tidy-garden/privacy`, `/apps/tidy-garden/terms`, `/apps/tidy-garden/trader`
+- `/apps/tidy-garden/privacy`, `/apps/tidy-garden/terms`, `/apps/tidy-garden/trader`, `/apps/tidy-garden/delete-data`
 
 ## Brand
 

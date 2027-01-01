@@ -30,8 +30,11 @@ export default function TidyGardenTrader() {
         </p>
       </Section>
 
-      <Section n={3} title="Price">
-        <p>The game is free. It has no ads, no in-app purchases and no subscriptions.</p>
+      <Section n={3} title="Price, ads and purchases">
+        <p>
+          The game is free to download and play. It shows ads and offers optional in-app purchases, with no
+          subscriptions. Google Play shows the full price before you confirm a purchase and takes the payment.
+        </p>
       </Section>
 
       <Section n={4} title="Your consumer rights">
